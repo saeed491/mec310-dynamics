@@ -7,7 +7,7 @@ import json
 import datetime as _dt
 import urllib.request
 
-TRACK_URL = ""   # paste the Apps Script "Web app" URL here after deploying tracking/apps_script.gs
+TRACK_URL = "https://script.google.com/macros/s/AKfycbxmLeyPWhmX5AXpLZPbPy_fpP0KrT-Ju2Pu5wPPVBqGQ05YGlsMbxPC4LluAkRfFoED/exec"
 
 
 def log_save(student_id, student_name, session, functions, tests_passed, tests_total, url=None):

@@ -1,0 +1,51 @@
+from common import *
+
+setup("Schedule & downloads", "📅")
+st.title("Schedule, deadlines and downloads")
+t0 = today()
+
+st.subheader("Sessions")
+rows = []
+for n, d, code, title, kind, note in SESSIONS:
+    dd = dt.date.fromisoformat(d)
+    status = "done" if dd < t0 else ("today" if dd == t0 else f"in {(dd - t0).days} d")
+    rows.append({"Session": n, "Date": fmt(d), "Time": "13:30–17:25", "Code": code, "Topic": title, "Also": note, "Status": status})
+st.dataframe(rows, hide_index=True, width="stretch", height=460)
+
+st.subheader("Assignments")
+arows = []
+for code, covers, issued, due, path in ASSIGNMENTS:
+    dd = dt.date.fromisoformat(due)
+    left = "closed" if dd < t0 else ("due today 13:30" if dd == t0 else f"{(dd - t0).days} days left")
+    arows.append({"No.": code, "Covers": covers, "Issued": fmt(issued), "Due 13:30": fmt(due), "Countdown": left,
+                  "Download": f"{RAW}/{path}" if path else "—"})
+st.dataframe(arows, hide_index=True, width="stretch", column_config={"Download": st.column_config.LinkColumn(display_text="Word file")})
+st.caption("Hand in a hard copy at the start of the session and paste your Colab link on the LMS. Late work loses 10% per day.")
+
+st.subheader("Materials by topic")
+mats = [
+    ("T01 Introduction to Dynamics", f"{RAW}/notes/Topic01_LectureNotes.docx", f"{COLAB}/notebooks/Topic01_IntroDynamics.ipynb", f"{RAW}/assignments/MEC310_Assignment1.docx"),
+]
+for title, notes, colab, assign in mats:
+    c1, c2, c3, c4 = st.columns([3, 1, 1, 1])
+    c1.markdown(f"**{title}**")
+    c2.link_button("📄 Notes", notes)
+    c3.link_button("▶ Colab", colab)
+    c4.link_button("📝 Assignment", assign)
+st.caption("Topics T02–T10 appear here after each session.")
+st.link_button("📘 Full 6-week schedule (Word)", f"{RAW}/notes/MEC310_6Week_Schedule.docx")
+
+st.subheader("Assessment")
+st.markdown(
+    """
+| Assessment | Weight | When | Covers |
+|---|---|---|---|
+| Quiz 1 | 10% | S4 · Wed 13 Jan, 13:30–14:00 | Ch. 11 kinematics of particles |
+| Midterm | 25% | S7 · Mon 25 Jan | Ch. 11–13 |
+| Quiz 2 | 10% | S10 · Wed 3 Feb, 13:30–14:00 | Ch. 15 rigid-body kinematics |
+| Project | 15% | Launched S7, presented S12 (Wed 10 Feb) | Computational dynamics model + report |
+| Final exam | 40% | S12 or exam period | All chapters |
+
+**Textbook:** Beer, Johnston & Cornwell, *Vector Mechanics for Engineers: Dynamics*, 12th ed. · Alternative: Hibbeler, *Engineering Mechanics: Dynamics*, 15th ed.
+"""
+)

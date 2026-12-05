@@ -18,6 +18,7 @@ nav = st.navigation({
     "Course": [P("home", "Home", "🏠", default=True), P("colab", "Start here: Colab", "🚀"), P("schedule", "Schedule & downloads", "📅")],
     "T01 · Introduction to Dynamics": topic("t01"),
     "T02 · Rectilinear Motion": topic("t02"),
+    "T03 · Curvilinear Motion": topic("t03"),
     "Tools": [P("library", "Course library", "📚"), P("progress", "My progress", "📈")],
 })
 sidebar_signin()

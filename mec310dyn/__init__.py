@@ -9,9 +9,10 @@ Install in Colab:  !pip install -q git+https://github.com/saeed491/mec310-dynami
 import numpy as np
 import sympy as sp
 
-__version__ = "0.2.0"          # bump the minor version after every session (0.2.0 after Session 2, ...)
+__version__ = "0.3.0"          # bump the minor version after every session (0.2.0 after Session 2, ...)
 SESSIONS_INCLUDED = ["S01 Topic 01 — Introduction to Dynamics",
-                     "S02 Topic 02 — Rectilinear Motion & Several Particles"]
+                     "S02 Topic 02 — Rectilinear Motion & Several Particles",
+                     "S03 Topic 03 — Curvilinear Motion of Particles"]
 
 t = sp.symbols("t", real=True)
 
@@ -122,4 +123,49 @@ def dependent_motion(constraints, known):
     return {n: float(sol[0][syms[n]]) for n in unknown if syms[n] in sol[0]}
 
 
-# ===== Session 3 — Topic 03: Curvilinear Motion =====  (added in class on Mon 11 Jan)
+# ===== Session 3 — Topic 03: Curvilinear Motion =====
+
+def projectile(v0, angle_deg, h0=0.0, g=9.81, y_land=0.0):
+    """Projectile launched at speed v0 and angle (degrees above horizontal) from height h0 (Eqs. 3-6 to 3-9).
+
+    Returns a dict: t_apex, h_max, t_flight and range (to the level y_land), and the impact speed and angle.
+    Air resistance is neglected.
+    """
+    th = np.radians(angle_deg)
+    vx, vy = v0 * np.cos(th), v0 * np.sin(th)
+    t_apex = max(vy / g, 0.0)
+    h_max = h0 + vy * t_apex - 0.5 * g * t_apex ** 2
+    disc = vy ** 2 + 2 * g * (h0 - y_land)
+    if disc < 0:
+        raise ValueError("the projectile never reaches y_land")
+    t_f = (vy + np.sqrt(disc)) / g
+    vyf = vy - g * t_f
+    return {"t_apex": float(t_apex), "h_max": float(h_max), "t_flight": float(t_f), "range": float(vx * t_f),
+            "v_impact": float(np.hypot(vx, vyf)), "angle_impact_deg": float(np.degrees(np.arctan2(vyf, vx)))}
+
+
+def nt_components(v, dvdt, rho):
+    """Tangential and normal acceleration (Eq. 3-12): a_t = dv/dt, a_n = v²/ρ.
+    Returns a dict with a_t, a_n, the magnitude a and the angle between a and the tangent (degrees)."""
+    a_n = v ** 2 / rho
+    return {"a_t": dvdt, "a_n": a_n, "a": float(np.hypot(dvdt, a_n)), "angle_deg": float(np.degrees(np.arctan2(a_n, dvdt)))}
+
+
+def polar_components(r_expr, th_expr, at=None, t=t):
+    """Radial and transverse components (Eqs. 3-14, 3-15) from r(t) and θ(t) given as SymPy expressions.
+
+    v_r = ṙ,  v_θ = r θ̇,  a_r = r̈ − r θ̇²,  a_θ = r θ̈ + 2 ṙ θ̇.
+    Returns a dict of expressions, or of numbers (plus |v| and |a|) if a time `at` is given.
+    """
+    rd, rdd = sp.diff(r_expr, t), sp.diff(r_expr, t, 2)
+    thd, thdd = sp.diff(th_expr, t), sp.diff(th_expr, t, 2)
+    res = {"v_r": rd, "v_theta": r_expr * thd, "a_r": rdd - r_expr * thd ** 2, "a_theta": r_expr * thdd + 2 * rd * thd}
+    if at is None:
+        return {k: sp.simplify(e) for k, e in res.items()}
+    num = {k: float(e.subs(t, at)) for k, e in res.items()}
+    num["v"] = float(np.hypot(num["v_r"], num["v_theta"]))
+    num["a"] = float(np.hypot(num["a_r"], num["a_theta"]))
+    return num
+
+
+# ===== Session 4 — Topic 04: Newton's Second Law =====  (added in class on Wed 13 Jan)

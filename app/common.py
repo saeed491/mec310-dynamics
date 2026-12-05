@@ -33,7 +33,7 @@ SESSIONS = [
 ]
 ASSIGNMENTS = [
     ("A1", "T01–T02 Introduction; rectilinear motion", "2027-01-04", "2027-01-11", "assignments/MEC310_Assignment1.docx"),
-    ("A2", "T03–T04 Curvilinear motion; Newton's 2nd law", "2027-01-11", "2027-01-18", ""),
+    ("A2", "T03–T04 Curvilinear motion; Newton's 2nd law", "2027-01-11", "2027-01-18", "assignments/MEC310_Assignment2.docx"),
     ("A3", "T05–T06 Work–energy; impulse–momentum", "2027-01-18", "2027-01-25", ""),
     ("A4", "T07 Systems of particles", "2027-01-25", "2027-02-01", ""),
     ("A5", "T08–T09 Rigid-body kinematics and kinetics", "2027-02-01", "2027-02-08", ""),
@@ -43,6 +43,7 @@ ASSIGNMENTS = [
 MATERIALS = {
     "T01": ("Introduction to Dynamics", "notes/Topic01_LectureNotes.docx", "notebooks/Topic01_IntroDynamics.ipynb"),
     "T02": ("Rectilinear Motion & Several Particles", "notes/Topic02_LectureNotes.docx", "notebooks/Topic02_RectilinearMotion.ipynb"),
+    "T03": ("Curvilinear Motion", "notes/Topic03_LectureNotes.docx", "notebooks/Topic03_CurvilinearMotion.ipynb"),
 }
 TOPICS_READY = set(MATERIALS)
 

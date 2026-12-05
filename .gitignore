@@ -6,3 +6,9 @@ __pycache__/
 build/
 dist/
 .streamlit/secrets.toml
+
+# instructor-only material: never publish solution keys or assignment build scripts
+*SolutionKey*
+*_Key.docx
+sources/**/assign*.js
+sources/a[0-9]*/

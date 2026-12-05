@@ -19,8 +19,8 @@ function runs(text, base = {}) {
   while ((m = re.exec(text)) !== null) {
     if (m.index > last) out.push(new TextRun({ text: text.slice(last, m.index), font: FONT, ...base }));
     const tok = m[0];
-    if (tok.startsWith("**")) out.push(new TextRun({ text: tok.slice(2, -2), bold: true, font: FONT, ...base }));
-    else if (tok.startsWith("*")) out.push(new TextRun({ text: tok.slice(1, -1), italics: true, font: FONT, ...base }));
+    if (tok.startsWith("**")) out.push(...runs(tok.slice(2, -2), { ...base, bold: true }));
+    else if (tok.startsWith("*")) out.push(...runs(tok.slice(1, -1), { ...base, italics: true }));
     else if (tok.startsWith("_{")) out.push(new TextRun({ text: tok.slice(2, -1), subScript: true, font: FONT, ...base }));
     else out.push(new TextRun({ text: tok.slice(2, -1), superScript: true, font: FONT, ...base }));
     last = m.index + tok.length;
@@ -123,7 +123,7 @@ function figure(file, wIn, hIn, label, desc) {
     rows: [new TableRow({ cantSplit: true, children: [new TableCell({ width: { size: W, type: WidthType.DXA }, borders: allB("BBBBBB", 4), margins,
       children: [
         new Paragraph({ alignment: AlignmentType.CENTER, children: [new ImageRun({ type: "png", data: img, transformation: { width: wIn * 96, height: hIn * 96 },
-          altText: { title: label, description: desc, name: label } })] }),
+          altText: { title: label, description: desc.replace(/_\{([^}]*)\}/g, '$1').replace(/\^\{([^}]*)\}/g, '$1'), name: label } })] }),
         new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 60, after: 0 }, children: [new TextRun({ text: label, bold: true, font: FONT, size: 20 })] }),
         new Paragraph({ alignment: AlignmentType.CENTER, children: runs(desc, { italics: true, size: 20, color: GREY }) }),
       ] })] })],
@@ -188,14 +188,14 @@ const NOTICE = (title, lines) => plainBox([
   ...lines.map((l, i) => P(l, { spacing: { after: i === lines.length - 1 ? 0 : 40 } }))], "FFF4F4", "E6B8B7");
 const WARN = (title, text) => NOTICE("⚠ " + title, [text]);
 const NEXT = (text) => new Paragraph({ spacing: { before: 160 }, children: [
-  new TextRun({ text: "Next: ", bold: true, font: FONT }), new TextRun({ text: text + " ", font: FONT }),
+  new TextRun({ text: "Next: ", bold: true, font: FONT }), ...runs(text + " "),
   new TextRun({ text: "Read these sections before the next lecture.", italics: true, font: FONT })] });
 const SOLN = () => new Paragraph({ children: [new TextRun({ text: "Solution:", bold: true, font: FONT })], spacing: { before: 80, after: 40 } });
 const SPACE_LBL = () => new Paragraph({ children: [new TextRun({ text: "Solution space:", bold: true, font: FONT })], spacing: { before: 100 } });
 const PART = (t) => P(t, { indent: { left: 300 }, spacing: { after: 40 } });
 function inlineFig(file, wIn, hIn, label, desc) {
   return [new Paragraph({ alignment: AlignmentType.CENTER, children: [new ImageRun({ type: "png", data: fs.readFileSync(file), transformation: { width: wIn * 96, height: hIn * 96 },
-      altText: { title: label, description: desc, name: label } })] }),
+      altText: { title: label, description: desc.replace(/_\{([^}]*)\}/g, '$1').replace(/\^\{([^}]*)\}/g, '$1'), name: label } })] }),
     new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 80 }, children: [new TextRun({ text: label + " ", bold: true, size: 20, font: FONT }), ...runs(desc, { italics: true, size: 20, color: GREY })] })];
 }
 const example = (num, title, children) => stripeBox([exampleTitle(num, title), ...children], BLUE, EX_FILL, "BDD7EE");

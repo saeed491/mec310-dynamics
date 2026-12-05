@@ -10,7 +10,7 @@ app/common.py     shared helpers: schedule, materials, sign-in, tracker, safe fo
 app/views/        one file per page: home, colab, schedule, library, progress, tNN_learn/solve/simulate/practice
 notebooks/        Colab notebooks (TopicNN_*.ipynb)
 notes/            lecture notes (.docx) and the 6-week schedule
-assignments/      assignments and solution keys
+assignments/      assignment question sheets only (this repo is public: solution keys stay off GitHub)
 tracking/         Google Apps Script for the progress sheet
 sources/          scripts that generate the notes, figures and notebooks (sources/tNN/ per topic)
 ```
@@ -44,8 +44,10 @@ Follow the comment block at the top of `tracking/apps_script.gs`, then paste the
 1. Library: add the session's functions to `mec310dyn/__init__.py`, bump `__version__`, add the session to `SESSIONS_INCLUDED`.
 2. App: add `app/views/tNN_learn.py`, `tNN_solve.py`, `tNN_simulate.py`, `tNN_practice.py`; add one line in `app/Home.py`
    (`"TNN · Title": topic("tNN")`) and one entry in `MATERIALS` in `app/common.py`.
-3. Materials: notes → `notes/`, notebook → `notebooks/`, assignment → `assignments/` (and `ASSIGN_BY_TOPIC` in `views/schedule.py`).
-4. `git add . && git commit -m "Session N" && git push` — Streamlit redeploys by itself.
+3. Materials: notes → `notes/`, notebook → `notebooks/`, assignment question sheet → `assignments/` (and `ASSIGN_BY_TOPIC` in `views/schedule.py`).
+   **Never commit solution keys** — `.gitignore` blocks `*SolutionKey*` and the assignment build scripts.
+4. Test: `python3 sources/apptest.py tNN` (Streamlit AppTest on every page, solver and quiz).
+5. `git add . && git commit -m "Session N" && git push` — Streamlit redeploys by itself.
 
 ## Students
 - Open the session notebook in Colab, run all cells, build the functions in Section 5, run the tests, save.

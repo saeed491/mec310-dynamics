@@ -1,3 +1,4 @@
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from common import *
 import numpy as np, sympy as sp
 from mec310dyn import t as T, weight, cable_tension, kinematics_from_x, total_distance, reversal_times

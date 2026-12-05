@@ -1,3 +1,4 @@
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from common import *
 
 setup("Schedule & downloads", "📅")
@@ -23,16 +24,15 @@ st.dataframe(arows, hide_index=True, width="stretch", column_config={"Download":
 st.caption("Hand in a hard copy at the start of the session and paste your Colab link on the LMS. Late work loses 10% per day.")
 
 st.subheader("Materials by topic")
-mats = [
-    ("T01 Introduction to Dynamics", f"{RAW}/notes/Topic01_LectureNotes.docx", f"{COLAB}/notebooks/Topic01_IntroDynamics.ipynb", f"{RAW}/assignments/MEC310_Assignment1.docx"),
-]
-for title, notes, colab, assign in mats:
+ASSIGN_BY_TOPIC = {"T01": "assignments/MEC310_Assignment1.docx"}
+for code, (title, notes, nb) in MATERIALS.items():
     c1, c2, c3, c4 = st.columns([3, 1, 1, 1])
-    c1.markdown(f"**{title}**")
-    c2.link_button("📄 Notes", notes)
-    c3.link_button("▶ Colab", colab)
-    c4.link_button("📝 Assignment", assign)
-st.caption("Topics T02–T10 appear here after each session.")
+    c1.markdown(f"**{code} {title}**")
+    c2.link_button("📄 Notes", f"{RAW}/{notes}")
+    c3.link_button("▶ Colab", f"{COLAB}/{nb}")
+    if code in ASSIGN_BY_TOPIC:
+        c4.link_button("📝 Assignment", f"{RAW}/{ASSIGN_BY_TOPIC[code]}")
+st.caption("Further topics appear here after each session.")
 st.link_button("📘 Full 6-week schedule (Word)", f"{RAW}/notes/MEC310_6Week_Schedule.docx")
 
 st.subheader("Assessment")

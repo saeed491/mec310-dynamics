@@ -1,64 +1,24 @@
-from common import *
+"""MEC 310 course app — router. Each page lives in views/; add a topic by adding its four views and one block below."""
+import streamlit as st
+from common import sidebar_signin
 
-setup("Home")
+st.set_page_config(page_title="MEC 310 Dynamics", page_icon="⚙️", layout="wide")
 
-st.title("MEC 310 — Dynamics")
-st.caption("Abu Dhabi University · Winter 2026–27 · Mon & Wed 13:30–17:25 · Dr. Muhammad Saeed")
 
-# ---- next-up strip
-t0 = today()
-upcoming = [s for s in SESSIONS if dt.date.fromisoformat(s[1]) >= t0]
-due = [a for a in ASSIGNMENTS if dt.date.fromisoformat(a[3]) >= t0]
-c1, c2, c3, c4 = st.columns(4)
-if upcoming:
-    n, d, code, title, kind, note = upcoming[0]
-    days = (dt.date.fromisoformat(d) - t0).days
-    c1.metric("Next session", f"S{n} · {code}", f"{fmt(d)} · in {days} d" if days else "today")
-    c2.metric("Topic", title if len(title) < 28 else title[:26] + "…")
-else:
-    c1.metric("Course", "Completed", "Well done")
-if due:
-    a = due[0]; days = (dt.date.fromisoformat(a[3]) - t0).days
-    c3.metric("Next deadline", f"{a[0]} · {fmt(a[3])} 13:30", f"{days} days left" if days else "due today", delta_color="inverse")
-c4.metric("Course library", f"v{mec310dyn.__version__}", f"{len(mec310dyn.SESSIONS_INCLUDED)} session(s) built")
+def P(file, title, icon, default=False):
+    return st.Page(f"views/{file}.py", title=title, icon=icon, default=default, url_path=file)
 
-st.markdown("---")
-left, right = st.columns([3, 2])
-with left:
-    st.subheader("How this course works")
-    st.markdown(
-        """
-Each 3.5-hour session has three parts:
 
-1. **Lecture (2.5–3 h)** — theory, worked examples and tutorial problems you solve in pairs. Notes are on the *Schedule & downloads* page.
-2. **Colab build (last 30 min)** — together we write 3 small Python functions for the topic, test them, and save them to **your own course library** in Google Drive. By Week 6 that library solves the whole course — and it is the engine behind this app.
-3. **Assignment** — one per week, issued in the first session, due at the start of the third session after it (Mondays 13:30).
+def topic(code):
+    return [P(f"{code}_learn", "Learn", "📘"), P(f"{code}_solve", "Solve", "🧮"),
+            P(f"{code}_simulate", "Simulate", "🎬"), P(f"{code}_practice", "Practice & quiz", "✏️")]
 
-**New to Colab or Python?** Start with the **Start here: Colab** page — it takes you from zero to running your first dynamics notebook in 20 minutes.
-"""
-    )
-    st.subheader("What's in this app")
-    st.markdown(
-        """
-| Page | What you can do |
-|---|---|
-| **Start here: Colab** | Learn Colab and the Python we use, step by step |
-| **Schedule & downloads** | Dates, deadlines, notes, assignments, Colab notebooks |
-| **T01 Learn** | The topic's ideas, equations, figures and worked examples, interactive |
-| **T01 Solve** | Step-by-step solvers: type your numbers, see the full working |
-| **T01 Simulate** | Animate the motion and watch x–t, v–t, a–t draw themselves |
-| **T01 Practice** | Problems with hints, answer checking and fresh numbers each time; quiz mode |
-| **Course library** | The `mec310dyn` functions we built, with examples |
-| **My progress** | Your library saves and practice results (sign in with your ID) |
-"""
-    )
-with right:
-    st.subheader("Timeline")
-    rows = []
-    for n, d, code, title, kind, note in SESSIONS:
-        flag = "✅" if code in TOPICS_READY else ("📝" if kind == "exam" else "⏳")
-        rows.append({"S": n, "Date": fmt(d), "Topic": f"{code} {title}", "": flag})
-    st.dataframe(rows, hide_index=True, height=460, width="stretch")
-    st.caption("✅ pages ready · ⏳ coming after the session · 📝 assessment")
 
-st.info(f"Install the course library in Colab:  `!pip install -q git+{GITHUB}`")
+nav = st.navigation({
+    "Course": [P("home", "Home", "🏠", default=True), P("colab", "Start here: Colab", "🚀"), P("schedule", "Schedule & downloads", "📅")],
+    "T01 · Introduction to Dynamics": topic("t01"),
+    "T02 · Rectilinear Motion": topic("t02"),
+    "Tools": [P("library", "Course library", "📚"), P("progress", "My progress", "📈")],
+})
+sidebar_signin()
+nav.run()

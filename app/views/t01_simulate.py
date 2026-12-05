@@ -1,3 +1,4 @@
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from common import *
 import numpy as np, sympy as sp
 import plotly.graph_objects as go

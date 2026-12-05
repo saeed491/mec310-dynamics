@@ -4,12 +4,15 @@ Course repository: lecture notes, Colab notebooks, assignments, the course Pytho
 `mec310dyn` built in class, and the Streamlit web app that runs on it.
 
 ```
-mec310dyn/        reference library (what the class builds, session by session) + tracking.py
-app/              Streamlit web app  →  Home.py + one page per tool
-notebooks/        Colab notebooks (Topic01_IntroDynamics.ipynb, ...)
-notes/            lecture notes (.docx)
+mec310dyn/        reference library (built in class, session by session) + tracking.py
+app/Home.py       Streamlit router: grouped sidebar (Course · one group per topic · Tools)
+app/common.py     shared helpers: schedule, materials, sign-in, tracker, safe formula parser, practice/quiz engine
+app/views/        one file per page: home, colab, schedule, library, progress, tNN_learn/solve/simulate/practice
+notebooks/        Colab notebooks (TopicNN_*.ipynb)
+notes/            lecture notes (.docx) and the 6-week schedule
 assignments/      assignments and solution keys
 tracking/         Google Apps Script for the progress sheet
+sources/          scripts that generate the notes, figures and notebooks (sources/tNN/ per topic)
 ```
 
 ## One-time set-up (about 30 minutes)
@@ -37,11 +40,12 @@ tracking/         Google Apps Script for the progress sheet
 Follow the comment block at the top of `tracking/apps_script.gs`, then paste the Web-app URL into
 `mec310dyn/tracking.py` (`TRACK_URL`) and into the setup cell of each notebook.
 
-## Weekly routine (after each session, about 15 minutes)
-1. Copy the reference functions from the session's notebook into `mec310dyn/__init__.py`; bump `__version__` and add the session to `SESSIONS_INCLUDED`.
-2. Add one page per new tool under `app/pages/`, numbered to keep the sidebar in order (`04_T02_...py`).
-3. Drop the session's notes, notebook and assignment into their folders.
-4. `git add . && git commit -m "Session N" && git push` — the app updates itself.
+## Weekly routine (one topic)
+1. Library: add the session's functions to `mec310dyn/__init__.py`, bump `__version__`, add the session to `SESSIONS_INCLUDED`.
+2. App: add `app/views/tNN_learn.py`, `tNN_solve.py`, `tNN_simulate.py`, `tNN_practice.py`; add one line in `app/Home.py`
+   (`"TNN · Title": topic("tNN")`) and one entry in `MATERIALS` in `app/common.py`.
+3. Materials: notes → `notes/`, notebook → `notebooks/`, assignment → `assignments/` (and `ASSIGN_BY_TOPIC` in `views/schedule.py`).
+4. `git add . && git commit -m "Session N" && git push` — Streamlit redeploys by itself.
 
 ## Students
 - Open the session notebook in Colab, run all cells, build the functions in Section 5, run the tests, save.

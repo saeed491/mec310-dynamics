@@ -1,3 +1,4 @@
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from common import *
 import pandas as pd
 
@@ -24,7 +25,7 @@ else:
         st.info(f"No records yet for ID {sid}. Save your library in Colab or answer a practice problem to get started.")
     else:
         df = pd.DataFrame(rows); df["timestamp"] = pd.to_datetime(df["timestamp"]); df = df.sort_values("timestamp", ascending=False)
-        lib = df[~df["session"].astype(str).str.startswith("APP")]; prac = df[df["session"] == "APP-T01-practice"]; quiz = df[df["session"].astype(str).str.endswith("quiz")]
+        lib = df[~df["session"].astype(str).str.startswith("APP")]; prac = df[df["session"].astype(str).str.endswith("practice")]; quiz = df[df["session"].astype(str).str.endswith("quiz")]
         c1, c2, c3, c4 = st.columns(4)
         c1.metric("Library sessions saved", lib["session"].nunique()); c2.metric("Practice problems correct", int(prac["tests_passed"].sum()))
         c3.metric("Quizzes taken", len(quiz)); c4.metric("Best quiz", f"{int(quiz['tests_passed'].max())}/6" if len(quiz) else "—")

@@ -1,3 +1,4 @@
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from common import *
 import inspect
 import mec310dyn
@@ -23,5 +24,6 @@ for name, f in funcs:
         st.code(inspect.getsource(f), language="python")
 
 st.markdown("### Coming next")
-st.markdown("Session 2 adds `motion_from_a()` (a = f(t), f(x), f(v)), `uniform_accel()` and `dependent_motion()`.")
+nxt = [x for x in SESSIONS if x[4] == "teach" and x[2] not in TOPICS_READY]
+st.markdown(f"Next build: **S{nxt[0][0]} · {nxt[0][2]} {nxt[0][3]}** on {fmt(nxt[0][1])}." if nxt else "All sessions built.")
 st.link_button("View the source on GitHub", f"{GITHUB}/blob/main/mec310dyn/__init__.py")

@@ -18,7 +18,7 @@ if tool.startswith("Projectile"):
     try:
         r = projectile(v0, th, h0=h0, y_land=yl)
     except ValueError as e:
-        st.error(str(e).capitalize() + "."); st.stop()
+        st.error(str(e)[:1].upper() + str(e)[1:] + "."); st.stop()
     vx, vy = v0*np.cos(np.radians(th)), v0*np.sin(np.radians(th))
     st.markdown("**Step 1 — components of v₀**")
     st.latex(rf"v_x = {v0:g}\cos{th:g}^\circ = {vx:.3f},\qquad v_{{y0}} = {v0:g}\sin{th:g}^\circ = {vy:.3f}\ \mathrm{{m/s}}")

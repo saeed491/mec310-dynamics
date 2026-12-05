@@ -44,6 +44,7 @@ MATERIALS = {
     "T01": ("Introduction to Dynamics", "notes/Topic01_LectureNotes.docx", "notebooks/Topic01_IntroDynamics.ipynb"),
     "T02": ("Rectilinear Motion & Several Particles", "notes/Topic02_LectureNotes.docx", "notebooks/Topic02_RectilinearMotion.ipynb"),
     "T03": ("Curvilinear Motion", "notes/Topic03_LectureNotes.docx", "notebooks/Topic03_CurvilinearMotion.ipynb"),
+    "T04": ("Newton's Second Law", "notes/Topic04_LectureNotes.docx", "notebooks/Topic04_NewtonsSecondLaw.ipynb"),
 }
 TOPICS_READY = set(MATERIALS)
 
@@ -134,8 +135,9 @@ def eq(latex, number=None):
 _ALLOWED = {"t", "x", "v", "exp", "sin", "cos", "tan", "sqrt", "log", "pi", "E"}
 
 
-def safe_expr(text, var):
-    """Parse a short formula typed by a student. Only numbers, + − * / ^ ( ), the variable and a few functions."""
+def safe_expr(text, var, allowed=None):
+    """Parse a short formula typed by a student. Only numbers, + − * / ^ ( ), the variable(s) and a few functions.
+    allowed: names of symbols the formula may contain (default: just var)."""
     s = (text or "").strip().replace("^", "**").replace("−", "-")
     if not s or len(s) > 80:
         raise ValueError("enter a formula of at most 80 characters")
@@ -151,9 +153,10 @@ def safe_expr(text, var):
     from sympy.parsing.sympy_parser import parse_expr, standard_transformations, implicit_multiplication_application
     e = parse_expr(s, local_dict=loc, global_dict={"__builtins__": {}, "Integer": sp.Integer, "Float": sp.Float, "Rational": sp.Rational, "Symbol": sp.Symbol},
                    transformations=standard_transformations + (implicit_multiplication_application,))
-    others = {str(f) for f in e.free_symbols} - {var}
+    ok = set(allowed or [var])
+    others = {str(f) for f in e.free_symbols} - ok
     if others:
-        raise ValueError(f"the formula may only contain {var}")
+        raise ValueError(f"the formula may only contain {', '.join(sorted(ok))}")
     return e, sym
 
 

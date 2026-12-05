@@ -141,7 +141,7 @@ ALL_PASS, N_PASS, N_TOTAL = run_tests()
 # ── {sec}.4 Save today's functions to the course library ──────────────
 import inspect
 
-SESSION, TOPIC = '{session_code}', '{topic_label}'
+SESSION, TOPIC = {session_code!r}, {topic_label!r}
 
 def save_to_library(funcs, passed, total):
     \"\"\"Append (or replace) functions in mec310dyn.py, grouped by session.\"\"\"

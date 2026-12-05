@@ -9,10 +9,11 @@ Install in Colab:  !pip install -q git+https://github.com/saeed491/mec310-dynami
 import numpy as np
 import sympy as sp
 
-__version__ = "0.3.0"          # bump the minor version after every session (0.2.0 after Session 2, ...)
+__version__ = "0.4.0"          # bump the minor version after every session (0.2.0 after Session 2, ...)
 SESSIONS_INCLUDED = ["S01 Topic 01 — Introduction to Dynamics",
                      "S02 Topic 02 — Rectilinear Motion & Several Particles",
-                     "S03 Topic 03 — Curvilinear Motion of Particles"]
+                     "S03 Topic 03 — Curvilinear Motion of Particles",
+                     "S04 Topic 04 — Newton's Second Law"]
 
 t = sp.symbols("t", real=True)
 
@@ -169,3 +170,41 @@ def polar_components(r_expr, th_expr, at=None, t=t):
 
 
 # ===== Session 4 — Topic 04: Newton's Second Law =====  (added in class on Wed 13 Jan)
+
+def incline_block(m, theta_deg, mu_s, mu_k, P=0.0, P_angle_deg=0.0, g=9.81):
+    """Block starting from rest on an incline, with a push P directed up the slope at P_angle_deg above it.
+    x is up the slope. Checks static friction first (F ≤ μs N), then uses kinetic friction (F = μk N).
+    Returns dict: N, F_needed (friction needed for equilibrium), friction, slides, a (m/s², + up the slope)."""
+    th, al = np.radians(theta_deg), np.radians(P_angle_deg)
+    N = m * g * np.cos(th) - P * np.sin(al)                 # ΣF_y = 0
+    if N < 0:
+        raise ValueError("the push lifts the block off the incline (N < 0)")
+    Fx = P * np.cos(al) - m * g * np.sin(th)                # all forces along x except friction
+    if abs(Fx) <= mu_s * N:                                 # friction can hold it
+        return {"N": float(N), "F_needed": float(-Fx), "friction": float(-Fx), "slides": False, "a": 0.0}
+    friction = -np.sign(Fx) * mu_k * N                      # kinetic friction opposes the sliding
+    return {"N": float(N), "F_needed": float(-Fx), "friction": float(friction), "slides": True, "a": float((Fx + friction) / m)}
+
+
+def banked_curve(R, theta_deg, mu_s=0.0, g=9.81):
+    """Speeds on a curve of radius R banked at theta_deg. Returns dict: v_design (no friction needed),
+    v_min (about to slide down; 0 if it never does), v_max (about to slide out; inf if it never does)."""
+    th = np.radians(theta_deg); s, c = np.sin(th), np.cos(th)
+    v_design = np.sqrt(g * R * np.tan(th))
+    num_min, den_min = s - mu_s * c, c + mu_s * s
+    den_max = c - mu_s * s
+    v_min = np.sqrt(g * R * num_min / den_min) if num_min > 0 else 0.0
+    v_max = np.sqrt(g * R * (s + mu_s * c) / den_max) if den_max > 0 else np.inf
+    return {"v_design": float(v_design), "v_min": float(v_min), "v_max": float(v_max)}
+
+
+def simulate_force(m, F, x0=0.0, v0=0.0, t_end=10.0, n=401):
+    """Integrate m dv/dt = F(t, x, v), dx/dt = v numerically (scipy solve_ivp, RK45).
+    F is a Python function of (t, x, v). Returns numpy arrays (t, x, v)."""
+    from scipy.integrate import solve_ivp
+    ts = np.linspace(0.0, t_end, n)
+    sol = solve_ivp(lambda tt, y: [y[1], F(tt, y[0], y[1]) / m], (0.0, t_end), [x0, v0], t_eval=ts, rtol=1e-9, atol=1e-12)
+    return sol.t, sol.y[0], sol.y[1]
+
+
+# ===== Session 5 — Topic 05: Work and Energy =====  (added in class on Mon 18 Jan)

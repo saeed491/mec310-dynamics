@@ -67,7 +67,7 @@ def bank(page):
         ok += 1; print(f"✅ {page} bank: {len(gens)} generators × 30")
 
 
-topics = sys.argv[1:] or ["course", "t01", "t02", "t03"]
+topics = sys.argv[1:] or ["course", "t01", "t02", "t03", "t04"]
 if "course" in topics:
     for p in ["home", "colab", "schedule", "library", "progress"]:
         run(p)
@@ -95,10 +95,10 @@ if "t03" in topics:
     print("   range 94.888 shown:", "94.888" in txt, "| impact 31.281:", "31.281" in txt)
     run("t03_solve", lambda a: (a.number_input[2].set_value(0.0), a.number_input[3].set_value(10.0)), "never reaches landing")
     a = run("t03_solve", lambda a: a.radio[0].set_value(sopts[1]), "aiming Ex 2.2")
-    txt = " ".join(l.value for l in a.latex); print("   75.8° and 16.6°:", "75.8" in txt, "16.6" in txt)
+    txt = " ".join(l.value for l in a.latex); print("   75.79° and 16.59°:", "75.79" in txt, "16.59" in txt)
     run("t03_solve", lambda a: (a.radio[0].set_value(sopts[1]), a.run(), a.number_input[0].set_value(10.0)), "aiming out of reach")
     a = run("t03_solve", lambda a: a.radio[0].set_value(sopts[2]), "relative Ex 3.1")
-    txt = " ".join(l.value for l in a.latex); print("   12.806 and 2343:", "12.806" in txt, "2343" in txt)
+    txt = " ".join(l.value for l in a.latex); print("   12.806 and 2342.6:", "12.806" in txt, "2342.6" in txt)
     run("t03_solve", lambda a: (a.radio[0].set_value(sopts[3]), a.run(), a.radio[1].set_value(a.radio[1].options[1])), "curvature y=x^2/500")
     run("t03_solve", lambda a: (a.radio[0].set_value(sopts[3]), a.run(), a.radio[1].set_value(a.radio[1].options[1]), a.run(), a.text_input[0].set_value("3*x + 2")), "straight road")
     run("t03_solve", lambda a: (a.radio[0].set_value(sopts[3]), a.run(), a.radio[1].set_value(a.radio[1].options[1]), a.run(), a.text_input[0].set_value("__import__('os')")), "injection rejected")
@@ -111,5 +111,32 @@ if "t03" in topics:
     run("t03_simulate", lambda a: (a.radio[0].set_value(mopts[2]), a.run(), a.number_input[1].set_value(0.0)), "car constant speed")
     run("t03_simulate", lambda a: (a.radio[0].set_value(mopts[1]), a.run(), a.number_input[0].set_value(0.0), a.number_input[1].set_value(0.0)), "crane at rest")
     run("t03_simulate", lambda a: (a.number_input[1].set_value(0.0), a.number_input[2].set_value(0.0)), "projectile θ=0 h0=0")
+
+if "t04" in topics:
+    lo = AppTest.from_file(APP + "/views/t04_learn.py").run().radio[0].options
+    a = run("t04_learn", lambda a: (a.radio[0].set_value(lo[-1]),), "examples")
+    for o in a.selectbox[0].options:
+        run("t04_learn", lambda a, o=o: (a.radio[0].set_value(lo[-1]), a.run(), a.selectbox[0].set_value(o)), f"example {o[:24]}")
+    run("t04_learn", lambda a: (a.slider[1].set_value(60), a.slider[2].set_value(0.0), a.slider[3].set_value(0.5)), "μk > μs capped")
+    run("t04_learn", lambda a: (a.radio[0].set_value(lo[1]), a.run(), a.slider[1].set_value(5), a.slider[2].set_value(0.8)), "pulley no motion")
+    so = AppTest.from_file(APP + "/views/t04_solve.py").run().radio[0].options
+    a = run("t04_solve", None, "incline defaults"); txt = " ".join(l.value for l in a.latex); print("   a = -1.0506:", "-1.0506" in txt)
+    run("t04_solve", lambda a: a.number_input[1].set_value(5.0), "incline holds")
+    run("t04_solve", lambda a: (a.number_input[4].set_value(5000.0), a.number_input[5].set_value(80.0)), "push lifts block")
+    a = run("t04_solve", lambda a: a.radio[0].set_value(so[1]), "pulley Ex 1.2"); txt = " ".join(l.value for l in a.latex); print("   a_B 0.8175:", "0.8175" in txt)
+    run("t04_solve", lambda a: (a.radio[0].set_value(so[1]), a.run(), a.radio[1].set_value(a.radio[1].options[1])), "direct hang")
+    run("t04_solve", lambda a: (a.radio[0].set_value(so[2]), a.run(), a.number_input[2].set_value(5.0)), "bank huge friction")
+    run("t04_solve", lambda a: (a.radio[0].set_value(so[2]), a.run(), a.number_input[3].set_value(150.0)), "bank too fast")
+    run("t04_solve", lambda a: (a.radio[0].set_value(so[3]), a.run(), a.number_input[2].set_value(180.0), a.number_input[3].set_value(0.5)), "slack string")
+    run("t04_solve", lambda a: a.radio[0].set_value(so[4]), "angular momentum")
+    a = run("t04_solve", lambda a: a.radio[0].set_value(so[5]), "any force ROV"); print("   v(8) = 4.9966:", any("4.9966" in str(m.value) for m in a.metric))
+    run("t04_solve", lambda a: (a.radio[0].set_value(so[5]), a.run(), a.text_input[0].set_value("-4*x + 2*sin(3*t) - 0.5*v")), "forced oscillator")
+    run("t04_solve", lambda a: (a.radio[0].set_value(so[5]), a.run(), a.text_input[0].set_value("open('x')")), "injection rejected")
+    run("t04_solve", lambda a: (a.radio[0].set_value(so[5]), a.run(), a.text_input[0].set_value("1/(t - 1)")), "singular force")
+    mo = AppTest.from_file(APP + "/views/t04_simulate.py").run().radio[0].options
+    run("t04_simulate", lambda a: a.number_input[1].set_value(5.0), "crate holds")
+    run("t04_simulate", lambda a: a.number_input[4].set_value(900.0), "crate pushed up")
+    run("t04_simulate", lambda a: (a.radio[0].set_value(mo[1]), a.run(), a.number_input[1].set_value(80.0)), "big swing")
+    run("t04_simulate", lambda a: (a.radio[0].set_value(mo[2]), a.run(), a.number_input[1].set_value(0.5)), "collar far out")
 
 print(f"\n{ok} passed, {fail} failed")

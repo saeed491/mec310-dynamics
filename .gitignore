@@ -12,3 +12,6 @@ dist/
 *_Key.docx
 sources/**/assign*.js
 sources/a[0-9]*/
+*Quiz*
+*Midterm*
+*Final_Exam*

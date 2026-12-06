@@ -67,7 +67,7 @@ def bank(page):
         ok += 1; print(f"✅ {page} bank: {len(gens)} generators × 30")
 
 
-topics = sys.argv[1:] or ["course", "t01", "t02", "t03", "t04", "t05"]
+topics = sys.argv[1:] or ["course", "t01", "t02", "t03", "t04", "t05", "t06"]
 if "course" in topics:
     for p in ["home", "colab", "schedule", "library", "progress"]:
         run(p)
@@ -167,5 +167,37 @@ if "t05" in topics:
         run("t05_simulate", lambda a, h=h: (a.radio[0].set_value(mo[1]), a.run(), a.number_input[1].set_value(h)), f"loop h={h}")
     run("t05_simulate", lambda a: (a.radio[0].set_value(mo[2]), a.run(), a.number_input[0].set_value(0.0)), "collar no spring")
     run("t05_simulate", lambda a: (a.radio[0].set_value(mo[2]), a.run(), a.number_input[0].set_value(3000.0)), "stiff spring")
+
+if "t06" in topics:
+    lo = AppTest.from_file(APP + "/views/t06_learn.py").run().radio[0].options
+    a = run("t06_learn", lambda a: (a.radio[0].set_value(lo[6]),), "examples")
+    for o in a.selectbox[0].options:
+        run("t06_learn", lambda a, o=o: (a.radio[0].set_value(lo[6]), a.run(), a.selectbox[0].set_value(o)), f"example {o[:24]}")
+    a = run("t06_learn", None, "impulse default"); print("   v2 = 6.5493:", any("6.5493" in l.value for l in a.latex))
+    run("t06_learn", lambda a: a.text_input[0].set_value("100"), "constant force")
+    run("t06_learn", lambda a: a.text_input[0].set_value("exec('1')"), "injection rejected")
+    run("t06_learn", lambda a: (a.radio[0].set_value(lo[2]), a.run(), a.slider[1].set_value(-5.0)), "no impact")
+    run("t06_learn", lambda a: (a.radio[0].set_value(lo[3]), a.run(), a.slider[0].set_value(0), a.slider[1].set_value(1.0)), "head-on elastic")
+    run("t06_learn", lambda a: (a.radio[0].set_value(lo[4]), a.run(), a.slider[4].set_value(0.3)), "pile with rebound")
+    run("t06_learn", lambda a: (a.radio[0].set_value(lo[4]), a.run(), a.slider[3].set_value(20), a.slider[1].set_value(3000)), "pile keeps sinking")
+    so = AppTest.from_file(APP + "/views/t06_solve.py").run().radio[0].options
+    a = run("t06_solve", None, "Ex 1.2"); print("   v2 = 7.92:", any("7.92" in l.value for l in a.latex))
+    run("t06_solve", lambda a: a.radio[0].set_value(so[1]), "average force")
+    a = run("t06_solve", lambda a: a.radio[0].set_value(so[2]), "direct Ex 3.1"); print("   vA' -1.6800:", any("-1.6800" in l.value for l in a.latex))
+    run("t06_solve", lambda a: (a.radio[0].set_value(so[2]), a.run(), a.number_input[1].set_value(-5.0)), "no impact")
+    a = run("t06_solve", lambda a: a.radio[0].set_value(so[3]), "oblique Ex 4.1"); print("   2.0298:", any("2.0298" in l.value for l in a.latex))
+    run("t06_solve", lambda a: (a.radio[0].set_value(so[3]), a.run(), a.number_input[2].set_value(90.0)), "oblique grazing")
+    run("t06_solve", lambda a: a.radio[0].set_value(so[4]), "bounce")
+    a = run("t06_solve", lambda a: a.radio[0].set_value(so[5]), "pile Ex 5.1"); print("   d = 56.73:", any("56.73" in l.value for l in a.latex))
+    run("t06_solve", lambda a: (a.radio[0].set_value(so[5]), a.run(), a.number_input[3].set_value(1.0)), "pile sinks")
+    mo = AppTest.from_file(APP + "/views/t06_simulate.py").run().radio[0].options
+    run("t06_simulate", lambda a: a.number_input[4].set_value(1.0), "wagons elastic")
+    run("t06_simulate", lambda a: a.number_input[1].set_value(-1.0), "wagons no impact")
+    for b in [0.0, 0.5, 0.99]:
+        run("t06_simulate", lambda a, b=b: (a.radio[0].set_value(mo[1]), a.run(), a.number_input[0].set_value(b), a.number_input[3].set_value(1.0)), f"oblique offset {b}")
+    a = run("t06_simulate", lambda a: (a.radio[0].set_value(mo[1]), a.run(), a.number_input[0].set_value(0.5), a.number_input[3].set_value(1.0)), "90° check")
+    print("   90.0°:", any(m.value == "90.0°" for m in a.metric))
+    run("t06_simulate", lambda a: (a.radio[0].set_value(mo[2]), a.run(), a.number_input[1].set_value(0.98)), "bouncing e=0.98")
+    run("t06_simulate", lambda a: (a.radio[0].set_value(mo[2]), a.run(), a.number_input[1].set_value(0.05)), "bouncing e=0.05")
 
 print(f"\n{ok} passed, {fail} failed")

@@ -46,6 +46,7 @@ MATERIALS = {
     "T03": ("Curvilinear Motion", "notes/Topic03_LectureNotes.docx", "notebooks/Topic03_CurvilinearMotion.ipynb"),
     "T04": ("Newton's Second Law", "notes/Topic04_LectureNotes.docx", "notebooks/Topic04_NewtonsSecondLaw.ipynb"),
     "T05": ("Work and Energy", "notes/Topic05_LectureNotes.docx", "notebooks/Topic05_WorkEnergy.ipynb"),
+    "T06": ("Impulse, Momentum and Impact", "notes/Topic06_LectureNotes.docx", "notebooks/Topic06_ImpulseMomentum.ipynb"),
 }
 TOPICS_READY = set(MATERIALS)
 

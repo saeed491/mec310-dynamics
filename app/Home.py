@@ -21,6 +21,7 @@ nav = st.navigation({
     "T03 · Curvilinear Motion": topic("t03"),
     "T04 · Newton's Second Law": topic("t04"),
     "T05 · Work and Energy": topic("t05"),
+    "T06 · Impulse, Momentum and Impact": topic("t06"),
     "Tools": [P("library", "Course library", "📚"), P("progress", "My progress", "📈")],
 })
 sidebar_signin()

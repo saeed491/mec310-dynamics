@@ -9,12 +9,13 @@ Install in Colab:  !pip install -q git+https://github.com/saeed491/mec310-dynami
 import numpy as np
 import sympy as sp
 
-__version__ = "0.5.0"          # bump the minor version after every session (0.2.0 after Session 2, ...)
+__version__ = "0.6.0"          # bump the minor version after every session (0.2.0 after Session 2, ...)
 SESSIONS_INCLUDED = ["S01 Topic 01 — Introduction to Dynamics",
                      "S02 Topic 02 — Rectilinear Motion & Several Particles",
                      "S03 Topic 03 — Curvilinear Motion of Particles",
                      "S04 Topic 04 — Newton's Second Law",
-                     "S05 Topic 05 — Work and Energy"]
+                     "S05 Topic 05 — Work and Energy",
+                     "S06 Topic 06 — Impulse, Momentum and Impact"]
 
 t = sp.symbols("t", real=True)
 x = sp.symbols("x", real=True)
@@ -236,3 +237,34 @@ def spring_stop(m, v0, k, F_resist=0.0):
 
 
 # ===== Session 6 — Topic 06: Impulse, Momentum and Impact =====  (added in class on Wed 20 Jan)
+
+def impulse_of_force(F_expr, t1, t2, t=sp.symbols("t", real=True)):
+    """Impulse of a force F(t) from t1 to t2: Imp = ∫ F dt (Eq. 6-1), in N·s.
+    F_expr may be a number or a SymPy expression in t. Returns a float."""
+    return float(sp.integrate(sp.sympify(F_expr), (t, t1, t2)))
+
+
+def direct_impact(mA, vA, mB, vB, e):
+    """Direct central impact of A and B along one line (velocities signed, same positive direction).
+    Momentum: mA vA + mB vB = mA vA' + mB vB';  restitution: vB' − vA' = e (vA − vB)  (Eqs. 6-5, 6-6).
+    Returns dict: vA2, vB2, T_loss (J), impulse_on_B (N·s)."""
+    vA2 = (mA * vA + mB * vB - mB * e * (vA - vB)) / (mA + mB)
+    vB2 = vA2 + e * (vA - vB)
+    T1 = 0.5 * mA * vA**2 + 0.5 * mB * vB**2
+    T2 = 0.5 * mA * vA2**2 + 0.5 * mB * vB2**2
+    return {"vA2": float(vA2), "vB2": float(vB2), "T_loss": float(T1 - T2), "impulse_on_B": float(mB * (vB2 - vB))}
+
+
+def oblique_impact(mA, vA, angA_deg, mB, vB, angB_deg, e):
+    """Oblique central impact of two smooth spheres. Each speed is given with its angle (deg) measured from
+    the line of impact n (the line of centres, pointing from A to B). Tangential components do not change;
+    normal components follow direct_impact. Returns dict: vA2, angA2_deg, vB2, angB2_deg, T_loss."""
+    aA, aB = np.radians(angA_deg), np.radians(angB_deg)
+    An, At = vA * np.cos(aA), vA * np.sin(aA)
+    Bn, Bt = vB * np.cos(aB), vB * np.sin(aB)
+    r = direct_impact(mA, An, mB, Bn, e)
+    return {"vA2": float(np.hypot(r["vA2"], At)), "angA2_deg": float(np.degrees(np.arctan2(At, r["vA2"]))),
+            "vB2": float(np.hypot(r["vB2"], Bt)), "angB2_deg": float(np.degrees(np.arctan2(Bt, r["vB2"]))), "T_loss": r["T_loss"]}
+
+
+# ===== Session 8 — Topic 07: Systems of Particles =====  (added in class on Wed 27 Jan)

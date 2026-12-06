@@ -67,7 +67,7 @@ def bank(page):
         ok += 1; print(f"✅ {page} bank: {len(gens)} generators × 30")
 
 
-topics = sys.argv[1:] or ["course", "t01", "t02", "t03", "t04"]
+topics = sys.argv[1:] or ["course", "t01", "t02", "t03", "t04", "t05"]
 if "course" in topics:
     for p in ["home", "colab", "schedule", "library", "progress"]:
         run(p)
@@ -138,5 +138,34 @@ if "t04" in topics:
     run("t04_simulate", lambda a: a.number_input[4].set_value(900.0), "crate pushed up")
     run("t04_simulate", lambda a: (a.radio[0].set_value(mo[1]), a.run(), a.number_input[1].set_value(80.0)), "big swing")
     run("t04_simulate", lambda a: (a.radio[0].set_value(mo[2]), a.run(), a.number_input[1].set_value(0.5)), "collar far out")
+
+if "t05" in topics:
+    lo = AppTest.from_file(APP + "/views/t05_learn.py").run().radio[0].options
+    a = run("t05_learn", lambda a: (a.radio[0].set_value(lo[-1]),), "examples")
+    for o in a.selectbox[0].options:
+        run("t05_learn", lambda a, o=o: (a.radio[0].set_value(lo[-1]), a.run(), a.selectbox[0].set_value(o)), f"example {o[:24]}")
+    a = run("t05_learn", None, "work default"); print("   U = -12.0000:", any("-12.0000" in l.value for l in a.latex))
+    run("t05_learn", lambda a: a.text_input[0].set_value("50"), "constant force")
+    run("t05_learn", lambda a: a.text_input[0].set_value("__import__('os')"), "injection rejected")
+    run("t05_learn", lambda a: (a.radio[0].set_value(lo[1]), a.run(), a.slider[3].set_value(0.8), a.slider[2].set_value(5)), "parcel stops")
+    run("t05_learn", lambda a: (a.radio[0].set_value(lo[2]), a.run(), a.slider[0].set_value(100), a.slider[1].set_value(5)), "B too light")
+    run("t05_learn", lambda a: (a.radio[0].set_value(lo[4]), a.run(), a.slider[0].set_value(3000), a.slider[2].set_value(0.6)), "collar never gets there")
+    so = AppTest.from_file(APP + "/views/t05_solve.py").run().radio[0].options
+    a = run("t05_solve", None, "Ex 1.1"); print("   v2 6.2825:", any("6.2825" in l.value for l in a.latex))
+    run("t05_solve", lambda a: a.number_input[4].set_value(0.9), "stops on slope")
+    a = run("t05_solve", lambda a: a.radio[0].set_value(so[1]), "Ex 4.1 energy"); print("   v 2.0943:", any("2.0943" in x.value for x in a.success))
+    run("t05_solve", lambda a: (a.radio[0].set_value(so[1]), a.run(), a.number_input[2].set_value(-1.0)), "cannot reach")
+    run("t05_solve", lambda a: a.radio[0].set_value(so[2]), "buffer")
+    run("t05_solve", lambda a: (a.radio[0].set_value(so[2]), a.run(), a.number_input[3].set_value(1e6)), "buffer huge resistance")
+    run("t05_solve", lambda a: a.radio[0].set_value(so[3]), "power hoist")
+    a = run("t05_solve", lambda a: a.radio[0].set_value(so[4]), "satellite"); print("   v2 6.2970:", any("6.2970" in x.value for x in a.success))
+    run("t05_solve", lambda a: (a.radio[0].set_value(so[4]), a.run(), a.number_input[1].set_value(1.0)), "never reaches r2")
+    mo = AppTest.from_file(APP + "/views/t05_simulate.py").run().radio[0].options
+    run("t05_simulate", lambda a: a.number_input[3].set_value(0.0), "buffer frictionless")
+    run("t05_simulate", lambda a: a.number_input[3].set_value(5e5), "buffer resistance wins")
+    for h in [1.1, 0.7, 0.3]:
+        run("t05_simulate", lambda a, h=h: (a.radio[0].set_value(mo[1]), a.run(), a.number_input[1].set_value(h)), f"loop h={h}")
+    run("t05_simulate", lambda a: (a.radio[0].set_value(mo[2]), a.run(), a.number_input[0].set_value(0.0)), "collar no spring")
+    run("t05_simulate", lambda a: (a.radio[0].set_value(mo[2]), a.run(), a.number_input[0].set_value(3000.0)), "stiff spring")
 
 print(f"\n{ok} passed, {fail} failed")

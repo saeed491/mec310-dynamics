@@ -9,13 +9,15 @@ Install in Colab:  !pip install -q git+https://github.com/saeed491/mec310-dynami
 import numpy as np
 import sympy as sp
 
-__version__ = "0.4.0"          # bump the minor version after every session (0.2.0 after Session 2, ...)
+__version__ = "0.5.0"          # bump the minor version after every session (0.2.0 after Session 2, ...)
 SESSIONS_INCLUDED = ["S01 Topic 01 — Introduction to Dynamics",
                      "S02 Topic 02 — Rectilinear Motion & Several Particles",
                      "S03 Topic 03 — Curvilinear Motion of Particles",
-                     "S04 Topic 04 — Newton's Second Law"]
+                     "S04 Topic 04 — Newton's Second Law",
+                     "S05 Topic 05 — Work and Energy"]
 
 t = sp.symbols("t", real=True)
+x = sp.symbols("x", real=True)
 
 # ===== Session 1 — Topic 01: Introduction to Dynamics =====
 
@@ -208,3 +210,29 @@ def simulate_force(m, F, x0=0.0, v0=0.0, t_end=10.0, n=401):
 
 
 # ===== Session 5 — Topic 05: Work and Energy =====  (added in class on Mon 18 Jan)
+
+def work_of_force(F_expr, x1, x2, x=sp.symbols("x", real=True)):
+    """Work of a force F(x) acting along the line of motion as the particle moves from x1 to x2:
+    U = ∫ F dx (Eq. 5-2). F_expr may be a number or a SymPy expression in x. Returns a float."""
+    return float(sp.integrate(sp.sympify(F_expr), (x, x1, x2)))
+
+
+def speed_after(m, v1, U):
+    """Principle of work and energy, T1 + U(1→2) = T2 (Eq. 5-7). U is one work or a list of works (J).
+    Returns the speed v2 (m/s). Raises ValueError if the particle stops before position 2."""
+    total = float(np.sum(U))
+    T2 = 0.5 * m * v1**2 + total
+    if T2 < -1e-12:
+        raise ValueError("the particle stops before it reaches position 2 (T2 < 0)")
+    return float(np.sqrt(max(T2, 0.0) * 2 / m))
+
+
+def spring_stop(m, v0, k, F_resist=0.0):
+    """Body of mass m hits a spring buffer (stiffness k) at v0 while a constant resistance F_resist acts.
+    ½mv0² = ½kx² + F_resist·x. Returns dict: x_max, F_peak, a_peak (deceleration), E_spring, E_resist."""
+    xm = (-F_resist + np.sqrt(F_resist**2 + k * m * v0**2)) / k
+    return {"x_max": float(xm), "F_peak": float(k * xm), "a_peak": float((k * xm + F_resist) / m),
+            "E_spring": float(0.5 * k * xm**2), "E_resist": float(F_resist * xm)}
+
+
+# ===== Session 6 — Topic 06: Impulse, Momentum and Impact =====  (added in class on Wed 20 Jan)

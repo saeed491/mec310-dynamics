@@ -24,7 +24,7 @@ st.dataframe(arows, hide_index=True, width="stretch", column_config={"Download":
 st.caption("Hand in a hard copy at the start of the session and paste your Colab link on the LMS. Late work loses 10% per day.")
 
 st.subheader("Materials by topic")
-ASSIGN_BY_TOPIC = {"T01": "assignments/MEC310_Assignment1.docx", "T03": "assignments/MEC310_Assignment2.docx"}
+ASSIGN_BY_TOPIC = {"T01": "assignments/MEC310_Assignment1.docx", "T03": "assignments/MEC310_Assignment2.docx", "T05": "assignments/MEC310_Assignment3.docx"}
 for code, (title, notes, nb) in MATERIALS.items():
     c1, c2, c3, c4 = st.columns([3, 1, 1, 1])
     c1.markdown(f"**{code} {title}**")

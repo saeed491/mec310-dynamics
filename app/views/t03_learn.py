@@ -27,7 +27,7 @@ if sec.startswith("1"):
     st.markdown("**v is always tangent to the path.** **a is generally not** — it points towards the inside of the curve.")
     st.markdown("In rectangular components each direction is a separate **rectilinear** problem (Topic 02):")
     eq(r"v_x = \dot x,\quad v_y = \dot y,\quad v_z = \dot z", "3–3"); eq(r"a_x = \ddot x,\quad a_y = \ddot y,\quad a_z = \ddot z", "3–4")
-    st.markdown("#### Try it: the drone of Example 1.1  (x = 4t, y = 0.5t² − 2t + 10)")
+    st.markdown("#### Try it: the drone of Illustrative Problem 3.1  (x = 4t, y = 0.5t² − 2t + 10)")
     tt = st.slider("t (s)", 0.0, 6.0, 3.0, 0.1)
     T = np.linspace(0, 6, 300); x, y = 4*T, 0.5*T**2 - 2*T + 10
     x0, y0, vx, vy, ax_, ay = 4*tt, 0.5*tt**2 - 2*tt + 10, 4.0, tt - 2, 0.0, 1.0
@@ -49,7 +49,7 @@ elif sec.startswith("2"):
     eq(r"v_y = v_0\sin\theta - g t", "3–8")
     eq(r"y = x\tan\theta - \frac{g x^2}{2v_0^2\cos^2\theta}\quad(\text{launch at the origin})", "3–9")
     st.markdown('<div class="warn"><b>R = v₀² sin 2θ / g only when launch and landing are at the same height.</b> From a deck, wall or nozzle above the ground, solve Eq. (3–7) for t.</div>', unsafe_allow_html=True)
-    st.markdown("#### Try it: water monitor (Example 2.1)")
+    st.markdown("#### Try it: water monitor (Illustrative Problem 3.2)")
     c = st.columns(3); v0 = c[0].slider("v₀ (m/s)", 5.0, 60.0, 30.0, 1.0); th = c[1].slider("θ (deg)", 0.0, 89.0, 40.0, 1.0); h0 = c[2].slider("h₀ (m)", 0.0, 50.0, 4.0, 0.5)
     r = projectile(v0, th, h0=h0); t = np.linspace(0, r["t_flight"], 200); vx, vy = v0*np.cos(np.radians(th)), v0*np.sin(np.radians(th))
     fig = go.Figure([go.Scatter(x=vx*t, y=h0 + vy*t - 0.5*G*t**2, line=dict(color=BLUE, width=3), name=f"h₀ = {h0:g} m")])
@@ -80,7 +80,7 @@ elif sec.startswith("4"):
     eq(r"\mathbf v = v\,\mathbf e_t,\qquad \mathbf a = \frac{dv}{dt}\mathbf e_t + \frac{v^2}{\rho}\mathbf e_n", "3–12")
     eq(r"\rho = \frac{\left[1 + (dy/dx)^2\right]^{3/2}}{\left|d^2y/dx^2\right|}", "3–13")
     st.markdown("**a_t** changes the **speed**; **a_n** changes the **direction**. On a curve a_n ≠ 0 even at constant speed.")
-    st.markdown("#### Try it: truck on a bend (Example 4.1)")
+    st.markdown("#### Try it: truck on a bend (Illustrative Problem 3.6)")
     c = st.columns(3); vk = c[0].slider("speed (km/h)", 10, 140, 54, 2); at = c[1].slider("dv/dt (m/s²)", -6.0, 4.0, -2.0, 0.1); rho = c[2].slider("ρ (m)", 10, 500, 50, 5)
     r = nt_components(vk/3.6, at, rho)
     fig = go.Figure(go.Scatter(x=[0], y=[0], mode="markers", marker=dict(size=10, color=NAVY), showlegend=False))
@@ -95,7 +95,7 @@ elif sec.startswith("5"):
     eq(r"v_r = \dot r,\qquad v_\theta = r\dot\theta", "3–14")
     eq(r"a_r = \ddot r - r\dot\theta^2,\qquad a_\theta = r\ddot\theta + 2\dot r\dot\theta", "3–15")
     st.markdown("**−rθ̇²** is the centripetal term; **2ṙθ̇** is the **Coriolis** term, present whenever r and θ change together.")
-    st.markdown("#### Try it: slewing-crane trolley (Example 5.1)  r = 10 + c t², θ̇ constant")
+    st.markdown("#### Try it: slewing-crane trolley (Illustrative Problem 3.8)  r = 10 + c t², θ̇ constant")
     c = st.columns(3); w = c[0].slider("θ̇ (rad/s)", 0.0, 0.6, 0.15, 0.01); cc = c[1].slider("c (m/s²)", 0.0, 4.0, 2.0, 0.1); T = c[2].slider("t (s)", 0.0, 4.0, 2.0, 0.1)
     t = sp.Symbol("t", real=True); res = polar_components(10 + sp.nsimplify(cc)*t**2, sp.nsimplify(w)*t, at=T, t=t)
     tt = np.linspace(0, 4, 200); r_ = 10 + cc*tt**2
@@ -126,19 +126,19 @@ elif sec.startswith("6"):
         st.markdown(f"- {m}")
 
 else:
-    ex = st.selectbox("Example", ["1.1 Drone on a curved path", "2.1 Water monitor from a fireboat", "2.2 Aiming at a target", "3.1 Two ships", "4.1 Truck on a bend; curvature of the jet", "5.1 Slewing-crane trolley"])
-    if ex.startswith("1.1"):
+    ex = st.selectbox("Illustrative Problem", ["3.1 Drone on a curved path", "3.2 Water monitor from a fireboat", "3.3 Aiming at a target", "3.5 Two ships", "3.6 Truck on a bend; curvature of the jet", "3.8 Slewing-crane trolley"])
+    if ex.startswith("3.1"):
         st.latex(r"x = 4t,\ y = 0.5t^2 - 2t + 10;\quad t = 3\ \mathrm{s}:\ \mathbf v = (4, 1),\ v = 4.12\ \mathrm{m/s};\ \mathbf a = (0, 1)")
         st.latex(r"a_t = \frac{\mathbf a\cdot\mathbf v}{v} = 0.243,\quad a_n = 0.970\ \mathrm{m/s^2},\quad \rho = \frac{v^2}{a_n} = 17.5\ \mathrm{m}")
-    elif ex.startswith("2.1"):
+    elif ex.startswith("3.2"):
         r = projectile(30, 40, h0=4)
         st.latex(r"v_0 = 30\ \mathrm{m/s},\ \theta = 40^\circ,\ h_0 = 4\ \mathrm{m}:\quad h_{max} = 23.0\ \mathrm{m},\ t = 4.13\ \mathrm{s},\ R = 94.9\ \mathrm{m},\ v = 31.3\ \mathrm{m/s}\ (42.7^\circ\ \text{below})")
         st.caption(f"Library check: projectile(30, 40, h0=4) → range {r['range']:.2f} m ✓ (the level-ground formula would give 90.4 m)")
-    elif ex.startswith("2.2"):
+    elif ex.startswith("3.3"):
         st.latex(r"v_0 = 50,\ x = 120,\ y = 5:\quad 28.25\tan^2\theta - 120\tan\theta + 33.25 = 0 \Rightarrow \theta = 75.8^\circ\ (t = 9.78\ \mathrm{s})\ \text{or}\ 16.6^\circ\ (t = 2.50\ \mathrm{s})")
-    elif ex.startswith("3.1"):
+    elif ex.startswith("3.5"):
         st.latex(r"\mathbf v_{B/A} = \mathbf v_B - \mathbf v_A = (8, -10)\ \mathrm{m/s} \Rightarrow 12.8\ \mathrm{m/s}\ \text{at}\ 51.3^\circ\ \text{S of E};\quad \text{closest } 2340\ \mathrm{m at } t = 146\ \mathrm{s}")
-    elif ex.startswith("4.1"):
+    elif ex.startswith("3.6"):
         st.latex(r"v = 15,\ \dot v = -2,\ \rho = 50:\ a_n = 4.50,\ a = 4.92\ \mathrm{m/s^2};\qquad \text{jet: } \rho_{top} = \frac{(v_0\cos\theta)^2}{g} = 53.8\ \mathrm{m},\ \rho_{nozzle} = \frac{v_0^2}{g\cos\theta} = 120\ \mathrm{m}")
     else:
         st.latex(r"r = 10 + 2t^2,\ \dot\theta = 0.15;\ t = 2\ \mathrm{s}:\ v_r = 8,\ v_\theta = 2.7,\ v = 8.44\ \mathrm{m/s};\ a_r = 3.60,\ a_\theta = 2.40,\ a = 4.32\ \mathrm{m/s^2}")

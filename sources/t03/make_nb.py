@@ -6,12 +6,12 @@ import mec310dyn
 nb = NB()
 header(nb, "03", "Curvilinear Motion of Particles", "Week 2, Session 3 (Mon 11 Jan 2027)",
        "§11.4 (Rectangular Components, Projectiles, Translating Frames), §11.5 (Tangential–Normal, Radial–Transverse)", [
-    ("1", "Path explorer: x(t), y(t) with v and a arrows; a_t, a_n, ρ (Example 1.1)", "t"),
-    ("2", "Projectile explorer: water monitor (Example 2.1)", "v₀, θ, h₀"),
-    ("3", "Aiming: both launch angles to hit a target (Example 2.2)", "v₀, target x, y"),
-    ("4", "Two ships: relative motion and closest approach (Example 3.1)", "speeds, initial gap"),
-    ("5", "Tangential–normal: car on a bend; curvature of y = f(x) (Example 4.1)", "v, dv/dt, ρ"),
-    ("6", "Radial–transverse: slewing-crane trolley (Example 5.1)", "θ̇, trolley law, t"),
+    ("1", "Path explorer: x(t), y(t) with v and a arrows; a_t, a_n, ρ (Illustrative Problem 3.1)", "t"),
+    ("2", "Projectile explorer: water monitor (Illustrative Problem 3.2)", "v₀, θ, h₀"),
+    ("3", "Aiming: both launch angles to hit a target (Illustrative Problem 3.3)", "v₀, target x, y"),
+    ("4", "Two ships: relative motion and closest approach (Illustrative Problem 3.5)", "speeds, initial gap"),
+    ("5", "Tangential–normal: car on a bend; curvature of y = f(x) (Illustrative Problem 3.6)", "v, dv/dt, ρ"),
+    ("6", "Radial–transverse: slewing-crane trolley (Illustrative Problem 3.8)", "θ̇, trolley law, t"),
     ("7", "Practice problems — check your hand solutions", "—"),
     ("8", "**Build it together (last 30 min)** — projectile(), nt_components(), polar_components()", "—"),
 ])
@@ -21,7 +21,7 @@ nb.md(r"""
 ---
 ## Section 1 — Path Explorer: Vectors on a Curved Path
 
-Drone of Example 1.1: **x = 4t, y = 0.5t² − 2t + 10**. Move the time slider and watch **v** (blue, always tangent) and **a** (red, constant and vertical here).
+Drone of Illustrative Problem 3.1: **x = 4t, y = 0.5t² − 2t + 10**. Move the time slider and watch **v** (blue, always tangent) and **a** (red, constant and vertical here).
 The printout splits a into a_t (along the path) and a_n (across it) and gives the radius of curvature ρ = v²/a_n.
 """)
 nb.code(r"""
@@ -55,7 +55,7 @@ nb.md(r"""
 ---
 ## Section 2 — Projectile Explorer
 
-Eqs. (3–6) and (3–7): x = (v₀ cos θ) t, y = h₀ + (v₀ sin θ) t − ½ g t². Defaults reproduce **Example 2.1** (30 m/s, 40°, 4 m).
+Eqs. (3–6) and (3–7): x = (v₀ cos θ) t, y = h₀ + (v₀ sin θ) t − ½ g t². Defaults reproduce **Illustrative Problem 3.2** (30 m/s, 40°, 4 m).
 The dashed curve shows what the **level-ground** formula would assume (h₀ = 0).
 
 > **Question:** with h₀ > 0, is 45° still the angle of maximum range? Try it.
@@ -124,7 +124,7 @@ nb.md(r"""
 ---
 ## Section 4 — Two Ships: Relative Motion and Closest Approach
 
-A sails north at v_A, B sails east at v_B, starting a distance d due west of A (Example 3.1).
+A sails north at v_A, B sails east at v_B, starting a distance d due west of A (Illustrative Problem 3.5).
 In A's frame, B moves in a straight line with **v_B/A = v_B − v_A**; the closest point is where r_B/A ⟂ v_B/A.
 """)
 nb.code(r"""
@@ -194,7 +194,7 @@ nb.md(r"""
 ---
 ## Section 6 — Radial and Transverse Components: Slewing-Crane Trolley
 
-Example 5.1: **θ̇ = 0.15 rad/s, r = 10 + 2t²**. The plot separates the four acceleration terms of Eq. (3–15) — watch the **Coriolis term 2ṙθ̇** grow as the trolley speeds up.
+Illustrative Problem 3.8: **θ̇ = 0.15 rad/s, r = 10 + 2t²**. The plot separates the four acceleration terms of Eq. (3–15) — watch the **Coriolis term 2ṙθ̇** grow as the trolley speeds up.
 """)
 nb.code(r"""
 # ── Section 6: crane trolley ──────────────────────────────────────
@@ -226,9 +226,9 @@ nb.md(r"""
 
 | Cell | Problem |
 |---|---|
-| 7a | Practice 2.3 — does the ball clear the wall? |
-| 7b | Practice 3.2 — rain on a moving ship |
-| 7c | Practice 5.2 — collar on a rotating rod (symbolic) |
+| 7a | Illustrative Problem 3.4 — does the ball clear the wall? |
+| 7b | More Practice M3.4 — rain on a moving ship |
+| 7c | Your Turn 3.8 — collar on a rotating rod (symbolic) |
 """)
 nb.code(r"""
 # ── 7a: clearing a wall ───────────────────────────────────────────
@@ -270,6 +270,7 @@ def nt_components(v, dvdt, rho):
 
 def polar_components(r_expr, th_expr, at=None, t=sp.symbols('t', real=True)):
     """v_r = ṙ, v_θ = rθ̇, a_r = r̈ − rθ̇², a_θ = rθ̈ + 2ṙθ̇ (Eqs. 3-14, 3-15). Expressions, or numbers (+ v, a) at time `at`."""
+    t = next((s for s in (sp.sympify(r_expr).free_symbols | sp.sympify(th_expr).free_symbols) if s.name == t.name), t)  # given: accept sp.symbols("t") too
     # TODO 1: derivatives of r and θ with sp.diff
     # TODO 2: the four components in a dict
     # TODO 3: if `at` is given, substitute and add the magnitudes v and a
@@ -277,9 +278,9 @@ def polar_components(r_expr, th_expr, at=None, t=sp.symbols('t', real=True)):
 '''
 tests = r'''    t = sp.symbols('t', real=True)
     tests = {
-        'projectile (Example 2.1)':   lambda: abs(projectile(30, 40, h0=4)['range'] - 94.888) < 1e-2 and abs(projectile(30, 40, h0=4)['h_max'] - 22.953) < 1e-2,
+        'projectile (Illustrative Problem 3.2)':   lambda: abs(projectile(30, 40, h0=4)['range'] - 94.888) < 1e-2 and abs(projectile(30, 40, h0=4)['h_max'] - 22.953) < 1e-2,
         'projectile (level ground)':  lambda: abs(projectile(20, 45)['range'] - 400/9.81) < 1e-6 and abs(projectile(20, 45)['v_impact'] - 20) < 1e-9,
-        'nt_components (Example 4.1)': lambda: abs(nt_components(15, -2, 50)['a'] - 4.9244) < 1e-3,
+        'nt_components (Illustrative Problem 3.6)': lambda: abs(nt_components(15, -2, 50)['a'] - 4.9244) < 1e-3,
         'polar_components (Ex. 5.1)':  lambda: abs(polar_components(10 + 2*t**2, 0.15*t, at=2, t=t)['a'] - 4.3225) < 1e-3
                                                and abs(polar_components(10 + 2*t**2, 0.15*t, at=2, t=t)['a_theta'] - 2.4) < 1e-9,
     }'''
@@ -287,9 +288,9 @@ ref = "\n\n".join(inspect.getsource(f) for f in (mec310dyn.projectile, mec310dyn
       inspect.getsource(mec310dyn.polar_components).replace("def polar_components(r_expr, th_expr, at=None, t=t):", "def polar_components(r_expr, th_expr, at=None, t=sp.symbols('t', real=True)):")
 use = r'''
 t = sp.symbols('t', real=True)
-print('Example 2.1:', {k: round(v, 3) for k, v in mec310dyn.projectile(30, 40, h0=4).items()})
-print('Example 4.1:', mec310dyn.nt_components(15, -2, 50))
-print('Example 5.1:', mec310dyn.polar_components(10 + 2*t**2, 0.15*t, at=2, t=t))
+print('Illustrative Problem 3.2:', {k: round(v, 3) for k, v in mec310dyn.projectile(30, 40, h0=4).items()})
+print('Illustrative Problem 3.6:', mec310dyn.nt_components(15, -2, 50))
+print('Illustrative Problem 3.8:', mec310dyn.polar_components(10 + 2*t**2, 0.15*t, at=2, t=t))
 print('Functions in your library so far:', [n for n in dir(mec310dyn) if not n.startswith('_') and callable(getattr(mec310dyn, n)) and n not in ('np', 'sp')])
 '''
 build_section(nb, 8, "S03", "Topic 03: Curvilinear Motion of Particles", [

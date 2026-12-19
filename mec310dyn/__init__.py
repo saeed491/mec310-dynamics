@@ -9,7 +9,7 @@ Install in Colab:  !pip install -q git+https://github.com/saeed491/mec310-dynami
 import numpy as np
 import sympy as sp
 
-__version__ = "0.6.0"          # bump the minor version after every session (0.2.0 after Session 2, ...)
+__version__ = "0.6.1"          # bump the minor version after every session (0.2.0 after Session 2, ...)
 SESSIONS_INCLUDED = ["S01 Topic 01 — Introduction to Dynamics",
                      "S02 Topic 02 — Rectilinear Motion & Several Particles",
                      "S03 Topic 03 — Curvilinear Motion of Particles",
@@ -29,6 +29,7 @@ def weight(m, g=9.81):
 
 def kinematics_from_x(x_expr, t=t):
     """Given x(t) as a SymPy expression, return (v, a) by differentiation (Eqs. 1-4, 1-5)."""
+    t = next((s for s in sp.sympify(x_expr).free_symbols if s.name == t.name), t)  # accept sp.symbols("t") too
     v = sp.diff(x_expr, t)
     a = sp.diff(v, t)
     return v, a
@@ -37,6 +38,7 @@ def kinematics_from_x(x_expr, t=t):
 def total_distance(x_expr, t0, t1, t=t):
     """Total distance travelled between t0 and t1.
     Find the reversal times (v = 0) inside (t0, t1), then add |Δx| over each sub-interval."""
+    t = next((s for s in sp.sympify(x_expr).free_symbols if s.name == t.name), t)  # accept sp.symbols("t") too
     v = sp.diff(x_expr, t)
     roots = sorted(float(r) for r in sp.solve(sp.Eq(v, 0), t) if r.is_real and t0 < float(r) < t1)
     pts = [t0] + roots + [t1]
@@ -46,6 +48,7 @@ def total_distance(x_expr, t0, t1, t=t):
 
 def reversal_times(x_expr, t0, t1, t=t):
     """Times in (t0, t1) at which the particle reverses (v = 0 with a sign change)."""
+    t = next((s for s in sp.sympify(x_expr).free_symbols if s.name == t.name), t)  # accept sp.symbols("t") too
     v = sp.diff(x_expr, t)
     return sorted(float(r) for r in sp.solve(sp.Eq(v, 0), t) if r.is_real and t0 < float(r) < t1)
 
@@ -161,6 +164,7 @@ def polar_components(r_expr, th_expr, at=None, t=t):
     v_r = ṙ,  v_θ = r θ̇,  a_r = r̈ − r θ̇²,  a_θ = r θ̈ + 2 ṙ θ̇.
     Returns a dict of expressions, or of numbers (plus |v| and |a|) if a time `at` is given.
     """
+    t = next((s for s in (sp.sympify(r_expr).free_symbols | sp.sympify(th_expr).free_symbols) if s.name == t.name), t)  # accept sp.symbols("t") too
     rd, rdd = sp.diff(r_expr, t), sp.diff(r_expr, t, 2)
     thd, thdd = sp.diff(th_expr, t), sp.diff(th_expr, t, 2)
     res = {"v_r": rd, "v_theta": r_expr * thd, "a_r": rdd - r_expr * thd ** 2, "a_theta": r_expr * thdd + 2 * rd * thd}
@@ -215,6 +219,7 @@ def simulate_force(m, F, x0=0.0, v0=0.0, t_end=10.0, n=401):
 def work_of_force(F_expr, x1, x2, x=sp.symbols("x", real=True)):
     """Work of a force F(x) acting along the line of motion as the particle moves from x1 to x2:
     U = ∫ F dx (Eq. 5-2). F_expr may be a number or a SymPy expression in x. Returns a float."""
+    x = next((s for s in sp.sympify(F_expr).free_symbols if s.name == x.name), x)  # accept sp.symbols("x") too
     return float(sp.integrate(sp.sympify(F_expr), (x, x1, x2)))
 
 
@@ -241,6 +246,7 @@ def spring_stop(m, v0, k, F_resist=0.0):
 def impulse_of_force(F_expr, t1, t2, t=sp.symbols("t", real=True)):
     """Impulse of a force F(t) from t1 to t2: Imp = ∫ F dt (Eq. 6-1), in N·s.
     F_expr may be a number or a SymPy expression in t. Returns a float."""
+    t = next((s for s in sp.sympify(F_expr).free_symbols if s.name == t.name), t)  # accept sp.symbols("t") too
     return float(sp.integrate(sp.sympify(F_expr), (t, t1, t2)))
 
 

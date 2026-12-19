@@ -110,7 +110,7 @@ A = dict(title="Stopping Distance with Reaction Time",
            ("Step 4 — Totals:", [rf"x = {d(react,1)} + {d(brake,1)} = {d(react+brake,1)}\ \mathrm m,\qquad t = 0.75 + \frac{{20}}{{6}} = {d(0.75+20/6,2)}\ \mathrm s"]),
            ("note", "Doubling the speed doubles the reaction distance but quadruples the braking distance.")],
     answer=f"reaction {d(react,1)} m + braking {d(brake,1)} m = {d(react+brake,1)} m; {d(0.75+20/6,2)} s",
-    check="mec310dyn.uniform_accel(0, 20, -6, x=...) · app: T02 → Solve → Constant acceleration")
+    check="mec310dyn.uniform_accel(0, 20, -6, t=20/6) · app: T02 → Solve → Constant acceleration")
 vb = 15; rb = 1.0*vb; ab = vb**2/(2*(40-rb)); tb = 1.0 + vb/ab
 Bp = dict(title="Braking Needed for a Container Truck",
     text=["A container truck drives at 54 km/h inside the terminal. The driver's reaction time is 1.0 s. The truck must stop within 40 m of the point where the driver first sees a hazard.",

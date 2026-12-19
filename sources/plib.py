@@ -41,7 +41,7 @@ class Book:
     @staticmethod
     def _subs(t):
         """v_max -> v_{max}, v_B/A -> v_{B/A} (only for prose fields, never code)."""
-        return re.sub(r"(?<=[A-Za-zα-ωθ])_(?!\{)([A-Za-z0-9/]+)", r"_{\1}", t)
+        return re.sub(r"(?<=[A-Za-zα-ωθ])_(?!\{)([A-Za-z0-9/α-ωθ]+)", r"_{\1}", t)
 
     def _keys(self, prob, tag):
         out = []

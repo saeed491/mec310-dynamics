@@ -1,4 +1,5 @@
-import json, subprocess, zipfile, re, io, os, tempfile
+import sys; sys.path.insert(0, "/home/claude/course")
+from eqlib import to_json
 
 EQ = {
     "newton2": r"\sum \mathbf{F} = m\,\mathbf{a}",
@@ -19,6 +20,18 @@ EQ = {
     "vel": r"v = \lim_{\Delta t \to 0} \frac{\Delta x}{\Delta t} = \frac{dx}{dt} = \dot{x}",
     "acc": r"a = \frac{dv}{dt} = \frac{d^{2}x}{dt^{2}} = \ddot{x}",
     "accx": r"a = v\,\frac{dv}{dx}",
+    # ---- derivations (board layout) ----
+    "d1_1": r"F = \frac{G M m}{R^2}",
+    "d1_2": r"F = m\left(\frac{G M}{R^2}\right)",
+    "d1_3": r"W = m\,g, \qquad g = \frac{GM}{R^2} = 9.81\ \mathrm{m/s^2}",
+    "d1_4": r"g_h = \frac{GM}{(R + h)^2} = g\left(\frac{R}{R + h}\right)^2",
+    "d2_1": r"v_{avg} = \frac{\Delta x}{\Delta t}",
+    "d2_2": r"v = \lim_{\Delta t\to 0}\frac{\Delta x}{\Delta t} = \frac{dx}{dt}",
+    "d2_3": r"a = \frac{dv}{dt} = \frac{d^2x}{dt^2}",
+    "d2_4": r"a = \frac{dv}{dx}\,\frac{dx}{dt} = v\,\frac{dv}{dx}",
+    "d3_1": r"dv = a\,dt",
+    "d3_2": r"\int_{v_0}^{v} dv = \int_0^t a\,dt \;\Rightarrow\; v = v_0 + \int_0^t a\,dt",
+    "d3_3": r"x = x_0 + \int_0^t v\,dt",
     # Example 1.1
     "e11a": r"W = m\,g = (24\,000)(9.81) = 235\,440\ \mathrm{N} = 235\ \mathrm{kN}",
     "e11b": r"W = \frac{235\,440\ \mathrm{N}}{4.448\ \mathrm{N/lb}} = 52\,900\ \mathrm{lb}",
@@ -38,16 +51,6 @@ EQ = {
     "e31chk": r"\frac{dx}{dt} = 2 + 3t^{2} = v\ \checkmark \qquad \frac{dv}{dt} = 6t = a\ \checkmark",
 }
 
-def to_omml(latex):
-    with tempfile.TemporaryDirectory() as d:
-        src = os.path.join(d, "e.md"); out = os.path.join(d, "e.docx")
-        open(src, "w").write("$$" + latex + "$$\n")
-        subprocess.run(["pandoc", src, "-o", out], check=True)
-        xml = zipfile.ZipFile(out).read("word/document.xml").decode()
-    m = re.search(r"<m:oMathPara>.*?</m:oMathPara>", xml, re.S)
-    inner = re.search(r"<m:oMath>.*</m:oMath>", m.group(0), re.S).group(0)
-    return inner
 
-res = {k: to_omml(v) for k, v in EQ.items()}
-json.dump(res, open("eqs.json", "w"))
-print(len(res), "equations converted")
+if __name__ == "__main__":
+    to_json(EQ, "eqs.json")

@@ -15,10 +15,10 @@ md(r"""
 
 | Section | Content | Sliders |
 |---|---|---|
-| 1 | Units, weight and cable tension (Example 1.1) | m, a, planet |
-| 2 | Motion explorer — x(t) → v(t), a(t), reversals, distance (Example 2.1) | c₃, c₂, c₁, c₀, t_end |
-| 3 | Integrating a(t) — exact vs numerical (Example 3.1) | A, B, v₀, x₀, t_end |
-| 4 | Practice problems — check your hand solutions (Practice 2.2, 3.2) | Problem-specific |
+| 1 | Units, weight and cable tension (Illustrative Problem 1.1) | m, a, planet |
+| 2 | Motion explorer — x(t) → v(t), a(t), reversals, distance (Illustrative Problem 1.4) | c₃, c₂, c₁, c₀, t_end |
+| 3 | Integrating a(t) — exact vs numerical (Illustrative Problem 1.6) | A, B, v₀, x₀, t_end |
+| 4 | Practice problems — check your hand solutions (Your Turn 1.4, 1.6, 1.8) | Problem-specific |
 | 5 | **Build it together (last 30 min)** — write functions for the course library `mec310dyn.py` | — |
 
 > **How to use:** Run all cells first (Runtime → Run all). Move any slider and the plots update instantly.
@@ -120,7 +120,7 @@ SymPy differentiates x(t) exactly; the code finds every reversal point (v = 0) a
 | Eq. (1-4) | v = dx/dt |
 | Eq. (1-5) | a = dv/dt = d²x/dt² |
 
-Default values reproduce **Example 2.1**: x = 2t³ − 15t² + 24t + 4, 0 ≤ t ≤ 5 s.
+Default values reproduce **Illustrative Problem 1.4**: x = 2t³ − 15t² + 24t + 4, 0 ≤ t ≤ 5 s.
 
 > **Question:** Set c₃ = 0. Why can the particle now reverse at most once?
 """)
@@ -193,7 +193,7 @@ Exact solution with the initial conditions as limits:
 
 v = v₀ + At + ½Bt²  x = x₀ + v₀t + ½At² + ⅙Bt³
 
-Default values reproduce **Example 3.1**: a = 6t, v₀ = 2 m/s, x₀ = 0, t = 3 s.
+Default values reproduce **Illustrative Problem 1.6**: a = 6t, v₀ = 2 m/s, x₀ = 0, t = 3 s.
 """)
 
 code(r"""
@@ -241,9 +241,9 @@ Solve each problem **by hand first**, then use these cells to check your answers
 
 | Problem | Topic |
 |---|---|
-| 4a | Practice 2.2 — reversal points and total distance for x = t³ − 9t² + 24t |
-| 4b | Practice 3.2(a) — a = 4 − 2t from rest |
-| 4c | Practice 3.2(b) — a = −kx, using a = v dv/dx |
+| 4a | Your Turn 1.4 — reversal points and total distance for x = t³ − 9t² + 24t |
+| 4b | Your Turn 1.6 — a = 4 − 2t from rest |
+| 4c | Your Turn 1.8 — a = −kx, using a = v dv/dx |
 """)
 
 code(r"""
@@ -340,6 +340,7 @@ def weight(m, g=9.81):
 
 def kinematics_from_x(x_expr, t=sp.symbols('t', real=True)):
     """Given x(t) as a SymPy expression, return (v, a) by differentiation (Eqs. 1-4, 1-5)."""
+    t = next((s for s in sp.sympify(x_expr).free_symbols if s.name == t.name), t)  # given: accept sp.symbols("t") too
     # TODO: v = dx/dt and a = dv/dt
     raise NotImplementedError
 
@@ -347,6 +348,7 @@ def kinematics_from_x(x_expr, t=sp.symbols('t', real=True)):
 def total_distance(x_expr, t0, t1, t=sp.symbols('t', real=True)):
     """Total distance travelled between t0 and t1.
     Find the reversal times (v = 0) inside (t0, t1), then add |Δx| over each sub-interval."""
+    t = next((s for s in sp.sympify(x_expr).free_symbols if s.name == t.name), t)  # given: accept sp.symbols("t") too
     # TODO: 1) v = dx/dt   2) real roots of v in (t0, t1)   3) sum of |x(b) − x(a)|
     raise NotImplementedError
 ''')
@@ -355,7 +357,7 @@ code(r'''
 # ── 5.3 Tests: every function must pass before it is saved ────────
 def run_tests():
     t = sp.symbols('t', real=True)
-    x = 2*t**3 - 15*t**2 + 24*t + 4                     # Example 2.1
+    x = 2*t**3 - 15*t**2 + 24*t + 4                     # Illustrative Problem 1.4
     tests = {
         'weight':            lambda: abs(weight(24000) - 235440) < 1e-6,
         'kinematics_from_x': lambda: sp.simplify(kinematics_from_x(x, t)[0] - (6*t**2 - 30*t + 24)) == 0
@@ -435,6 +437,7 @@ def weight(m, g=9.81):
 
 def kinematics_from_x(x_expr, t=sp.symbols('t', real=True)):
     """Given x(t) as a SymPy expression, return (v, a) by differentiation (Eqs. 1-4, 1-5)."""
+    t = next((s for s in sp.sympify(x_expr).free_symbols if s.name == t.name), t)  # accept sp.symbols("t") too
     v = sp.diff(x_expr, t)
     a = sp.diff(v, t)
     return v, a
@@ -443,6 +446,7 @@ def kinematics_from_x(x_expr, t=sp.symbols('t', real=True)):
 def total_distance(x_expr, t0, t1, t=sp.symbols('t', real=True)):
     """Total distance travelled between t0 and t1.
     Find the reversal times (v = 0) inside (t0, t1), then add |Δx| over each sub-interval."""
+    t = next((s for s in sp.sympify(x_expr).free_symbols if s.name == t.name), t)  # accept sp.symbols("t") too
     v = sp.diff(x_expr, t)
     roots = sorted(float(r) for r in sp.solve(sp.Eq(v, 0), t)
                    if r.is_real and t0 < float(r) < t1)
@@ -463,7 +467,7 @@ importlib.reload(mec310dyn)
 
 t = sp.symbols('t', real=True)
 print('W of a 1500 kg car =', mec310dyn.weight(1500), 'N')
-print('Practice 2.2 distance =', mec310dyn.total_distance(t**3 - 9*t**2 + 24*t, 0, 6), 'm')
+print('Your Turn 1.4 distance =', mec310dyn.total_distance(t**3 - 9*t**2 + 24*t, 0, 6), 'm')
 ''')
 
 md(r"""

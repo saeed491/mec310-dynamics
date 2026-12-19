@@ -143,14 +143,14 @@ elif sec.startswith("5"):
     k1.metric("v_max", f"{vv.max():.2f} m/s"); k2.metric("v at end", f"{vv[-1]:.2f} m/s"); k3.metric("Distance (area under v–t)", f"{xx[-1]:.1f} m")
 
 else:
-    ex = st.selectbox("Example", ["1.1 Container lifted by a quay crane", "2.1 Motion defined by x(t)", "3.1 Acceleration given as a function of time"])
+    ex = st.selectbox("Illustrative Problem", ["1.1 Container lifted by a quay crane", "1.4 Motion defined by x(t)", "1.6 Acceleration given as a function of time"])
     if ex.startswith("1.1"):
         st.markdown("A loaded 20 ft container has m = 24 000 kg. (a) Weight in kN and lb. (b) Cable tension when lifted with a = 0.50 m/s² upward.")
         st.markdown("**Step 1 — Weight (Eq. 1–3)**"); st.latex(r"W = mg = 24\,000(9.81) = 235\,440\ \mathrm{N} = 235\ \mathrm{kN} = 52\,900\ \mathrm{lb}")
         st.markdown("**Step 2 — Model: particle; FBD = kinetic diagram; up positive.**")
         st.markdown("**Step 3 — Newton's second law (Eq. 1–1)**"); st.latex(r"+\uparrow\ \sum F_y = ma_y:\quad T - mg = ma \;\Rightarrow\; T = m(g+a) = 24\,000(10.31) = 247\ \mathrm{kN}")
         st.markdown("**Step 4 — Reflect.** T/W = 1.05 > 1 ✓ — cranes are rated with a *dynamic factor* for exactly this.")
-    elif ex.startswith("2.1"):
+    elif ex.startswith("1.4"):
         st.markdown("x = 2t³ − 15t² + 24t + 4 (m, s). Find the reversal times, the displacement and total distance 0–5 s, and when the particle speeds up.")
         st.latex(r"v = 6t^2 - 30t + 24 = 6(t-1)(t-4), \qquad a = 12t - 30")
         st.markdown("**v = 0 at t = 1 s and 4 s.** x(0)=4, x(1)=15, x(4)=−12, x(5)=−1 m.")

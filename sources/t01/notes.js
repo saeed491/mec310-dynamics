@@ -4,6 +4,8 @@ const {
   AlignmentType, WidthType, ShadingType, BorderStyle, LevelFormat, PageNumber, TabStopType,
   VerticalAlign, PageBreak, TableLayoutType,
 } = require("docx");
+const { pairs, morePractice, appendix } = require("/home/claude/course/pairs_lib.js");
+const { DERIV } = require("/home/claude/course/board_lib.js");
 
 const NAVY = "1F3864", BLUE = "2E5D9B", LINK = "0070C0", GREY = "404040", LGREY = "767676";
 const EX_FILL = "EBF3FB", PR_FILL = "F0F7EE", KC_FILL = "F2F2F2", GREEN = "2D6A1F", GBORDER = "00B050";
@@ -174,6 +176,13 @@ body.push(...numbered([
 ]));
 
 // ---------- Section 1 ----------
+body.push(gap());
+body.push(plainBox([
+  new Paragraph({ children: [new TextRun({ text: "✏️ How these notes work", bold: true, color: "C00000", font: FONT })], spacing: { after: 60 } }),
+  P("Each concept is followed by **problem pairs**. The **Illustrative Problem** (blue) is solved step by step in class. The **Your Turn** problem (green) uses the same method on a new situation: solve it in the working space, then compare with the full solution at the end of these notes.", { spacing: { after: 40 } }),
+  P("**Board layout.** Derivations have two columns: the derivation on the left as it goes on the board, an empty column on the right where you derive it yourself. Problem boxes have the main board on the left and a side board on the right with the **equations needed**.", { spacing: { after: 40 } }),
+  P("Every pair has a 🧮 **Check it** line: the course library function or app page that verifies your answer. Use it after you have solved the problem by hand.", { spacing: { after: 0 } }),
+], "FFF4F4", "E6B8B7"));
 body.push(DIVIDER());
 body.push(H1("1. What Is Dynamics?"));
 body.push(READ("Read: Chapter 11 introduction (Beer); Hibbeler §12.1"));
@@ -229,8 +238,13 @@ body.push(H2("2.2 Newton's Law of Gravitation and Weight"));
 body.push(P("Two particles of mass M and m, a distance r apart, attract each other with a force"));
 body.push(EQN("grav", "1–2"));
 body.push(EQ("Gval"));
-body.push(P("At the Earth's surface (M = Earth's mass, r = Earth's radius R) this force is the **weight** of the body:"));
-body.push(EQN("weight", "1–3"));
+body.push(DERIV("weight from gravitation", [
+  { text: "At the Earth's surface, M is the Earth's mass and r = R:", eq: "d1_1" },
+  { text: "Collect the constants:", eq: "d1_2" },
+  { text: "The bracket is the acceleration of gravity g — the weight:", eq: "d1_3", num: "1–3" },
+  { text: "At an altitude h, r = R + h:", eq: "d1_4", res: true },
+]));
+body.push(gap());
 body.push(P("g varies slightly with latitude and altitude, from about 9.78 m/s² at the equator to 9.83 m/s² at the poles. Use **9.81 m/s²** unless the problem states otherwise."));
 body.push(plainBox([
   new Paragraph({ children: [new TextRun({ text: "⚠ Mass is not weight", bold: true, color: "C00000", font: FONT })], spacing: { after: 60 } }),
@@ -279,34 +293,7 @@ body.push(...bullets([
 // ---------- Problem Set 1 ----------
 body.push(DIVIDER());
 body.push(PSET("Problem Set 1 · Units, Weight and Newton's Second Law"));
-body.push(stripeBox([
-  exampleTitle("1.1", "Container Lifted by a Quay Crane"),
-  P("A loaded 20 ft shipping container has a mass of 24 000 kg. Determine:"),
-  P("(a) its weight in kN and in lb;", { indent: { left: 300 }, spacing: { after: 40 } }),
-  P("(b) the cable tension when the crane lifts it with an upward acceleration of 0.50 m/s².", { indent: { left: 300 } }),
-  new Paragraph({ children: [new TextRun({ text: "Solution:", bold: true, font: FONT })], spacing: { before: 80, after: 40 } }),
-  STEP("Step 1 — Weight (Eq. 1–3):"),
-  EQL("e11a"), EQL("e11b"),
-  STEP("Step 2 — Model: particle; draw the free-body and kinetic diagrams (Figure 1–3). Take up as positive."),
-  new Paragraph({ alignment: AlignmentType.CENTER, children: [new ImageRun({ type: "png", data: fs.readFileSync("fig1_3.png"), transformation: { width: 3.9 * 96, height: 2.17 * 96 },
-    altText: { title: "Figure 1–3", description: "Free-body and kinetic diagrams of the container", name: "fig13" } })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 80 }, children: [new TextRun({ text: "Figure 1–3 ", bold: true, size: 20, font: FONT }), new TextRun({ text: "Free-body diagram = kinetic diagram for the container", italics: true, size: 20, color: GREY, font: FONT })] }),
-  STEP("Step 3 — Newton's second law (Eq. 1–1):"),
-  EQL("e11c"), EQL("e11d"),
-  STEP("Step 4 — Reflect:"),
-  EQL("e11e"),
-  P("Check: T > W, as it must be for an upward acceleration ✓. The cable carries 5% more than the static weight while the load accelerates — this is why crane ratings include a **dynamic factor**.", { spacing: { after: 0 } }),
-], BLUE, EX_FILL, "BDD7EE"));
-body.push(gap());
-body.push(plainBox([
-  practiceTitle("1.2", "Weight, Units and Cable Tension"),
-  P("(a) A car has a mass of 1500 kg. Find its weight in kN and in lb."),
-  P("(b) Convert a highway speed of 120 km/h to m/s and to ft/s."),
-  P("(c) A linear spring obeys F = kx. Give the units of k in SI and US units. Is the equation x = v_{0}t + at³ dimensionally homogeneous?"),
-  P("(d) A crane lowers a 2000 kg load. Near the ground the load slows down at 1.2 m/s². Find the cable tension. *(Hint: which way does a point?)*"),
-  new Paragraph({ children: [new TextRun({ text: "Solution space:", bold: true, font: FONT })], spacing: { before: 100 } }),
-  ...space(7),
-], PR_FILL, GBORDER));
+body.push(...pairs(1));
 
 // ---------- Section 4 ----------
 body.push(DIVIDER());
@@ -360,16 +347,15 @@ body.push(...bullets([
   "**Total distance travelled** — the sum of the magnitudes of the displacements over each interval in which the particle moves in one direction. Always positive, and larger than |Δx| whenever the particle reverses.",
 ]));
 body.push(P("To find the total distance, first find every instant where v = 0 (the **reversal points**), then add |Δx| for each sub-interval."));
-body.push(H2("5.2 Velocity"));
-body.push(P("The **average velocity** over a time interval Δt is"));
-body.push(EQ("vavg"));
-body.push(P("The **instantaneous velocity** is its limit as Δt → 0:"));
-body.push(EQN("vel", "1–4"));
+body.push(H2("5.2 Velocity and Acceleration"));
+body.push(DERIV("velocity and acceleration", [
+  { text: "Average velocity over a time interval Δt:", eq: "d2_1" },
+  { text: "Let Δt → 0 — the instantaneous velocity (the slope of x–t):", eq: "d2_2", num: "1–4" },
+  { text: "Acceleration is the rate of change of velocity (the slope of v–t):", eq: "d2_3", num: "1–5" },
+  { text: "Chain rule: write dv/dt as (dv/dx)(dx/dt):", eq: "d2_4", num: "1–6" },
+]));
+body.push(gap());
 body.push(P("v > 0 means the particle moves in the +x direction; v < 0 means it moves in the −x direction. **Speed** is |v|. Average speed = total distance ÷ time, which differs from |average velocity| when the particle reverses."));
-body.push(H2("5.3 Acceleration"));
-body.push(EQN("acc", "1–5"));
-body.push(P("Using the chain rule (Section 4.2), acceleration can also be written in terms of position:"));
-body.push(EQN("accx", "1–6"));
 body.push(plainBox([
   new Paragraph({ children: [new TextRun({ text: "⚠ The sign of a is not \"speeding up\" or \"slowing down\"", bold: true, color: "C00000", font: FONT })], spacing: { after: 60 } }),
   P("The particle **speeds up** when a and v have the **same** sign, and **slows down** when they have **opposite** signs. A particle moving in the −x direction with a negative acceleration is speeding up.", { spacing: { after: 0 } }),
@@ -400,82 +386,20 @@ body.push(dataTable(["Given", "Separate the variables", "Integrate to obtain"], 
 
 // ---------- Problem Set 2 ----------
 body.push(DIVIDER());
-body.push(PSET("Problem Set 2 · Position, Velocity and Acceleration"));
-body.push(stripeBox([
-  exampleTitle("2.1", "Motion Defined by x(t)"),
-  P("The position of a particle moving along a straight line is"),
-  EQL("e21x"),
-  P("where x is in metres and t in seconds. Determine:"),
-  P("(a) the times at which the velocity is zero;", { indent: { left: 300 }, spacing: { after: 40 } }),
-  P("(b) the position and acceleration at those times;", { indent: { left: 300 }, spacing: { after: 40 } }),
-  P("(c) the displacement and the total distance travelled from t = 0 to t = 5 s;", { indent: { left: 300 }, spacing: { after: 40 } }),
-  P("(d) the intervals in which the particle is speeding up.", { indent: { left: 300 } }),
-  new Paragraph({ children: [new TextRun({ text: "Solution:", bold: true, font: FONT })], spacing: { before: 80, after: 40 } }),
-  STEP("Step 1 — Differentiate (Eqs. 1–4 and 1–5):"),
-  EQL("e21v"), EQL("e21a"),
-  STEP("Step 2 — Zero velocity:"),
-  P("v = 0 when (t − 1)(t − 4) = 0, so **t = 1 s** and **t = 4 s**.", { indent: { left: 400 } }),
-  STEP("Step 3 — Tabulate the motion:"),
-  dataTable(["t (s)", "x (m)", "v (m/s)", "a (m/s²)", "Comment"], [
-    ["0", "4", "24", "−30", "start"],
-    ["1", "15", "0", "−18", "reverses"],
-    ["2.5", "1.5", "−13.5", "0", "maximum speed in −x"],
-    ["4", "−12", "0", "18", "reverses"],
-    ["5", "−1", "24", "30", "end"],
-  ], [1400, 1500, 1600, 1700, 3880]),
-  STEP("Step 4 — Displacement and total distance:"),
-  EQL("e21d"), EQL("e21dist"),
-  P("Total distance = **49 m**, nearly ten times the 5 m displacement, because the particle reverses twice.", { indent: { left: 400 } }),
-  STEP("Step 5 — Speeding up or slowing down (compare the signs of v and a):"),
-  dataTable(["Interval", "Sign of v", "Sign of a", "Motion"], [
-    ["0 < t < 1 s", "+", "−", "slowing down"],
-    ["1 < t < 2.5 s", "−", "−", "**speeding up**"],
-    ["2.5 < t < 4 s", "−", "+", "slowing down"],
-    ["t > 4 s", "+", "+", "**speeding up**"],
-  ], [2600, 1600, 1600, 4280]),
-  gap(),
-  new Paragraph({ alignment: AlignmentType.CENTER, children: [new ImageRun({ type: "png", data: fs.readFileSync("fig1_4.png"), transformation: { width: 5.0 * 96, height: 5.0 * 96 },
-    altText: { title: "Figure 1–4", description: "x–t, v–t and a–t graphs for Example 2.1", name: "fig14" } })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 80 }, children: [new TextRun({ text: "Figure 1–4 ", bold: true, size: 20, font: FONT }), new TextRun({ text: "x–t, v–t and a–t curves for Example 2.1; reversals at t = 1 s and 4 s", italics: true, size: 20, color: GREY, font: FONT })] }),
-  P("Check: the slope of x–t is zero exactly where v = 0, and the slope of v–t is zero where a = 0 ✓. The shaded area under v–t from 1 s to 4 s equals −27 m, the displacement in that interval ✓.", { spacing: { after: 0 } }),
-], BLUE, EX_FILL, "BDD7EE"));
-body.push(gap());
-body.push(plainBox([
-  practiceTitle("2.2", "Reversal Points and Total Distance"),
-  P("A particle moves along a straight line with x = t³ − 9t² + 24t, where x is in metres and t in seconds."),
-  new Paragraph({ children: [new TextRun({ text: "Find:", bold: true, font: FONT })], spacing: { after: 40 } }),
-  P("(a) the times at which v = 0, and the acceleration at those times;", { indent: { left: 300 }, spacing: { after: 40 } }),
-  P("(b) the displacement and the total distance travelled from t = 0 to t = 6 s;", { indent: { left: 300 }, spacing: { after: 40 } }),
-  P("(c) a sketch of the x–t, v–t and a–t curves, with the reversal points marked.", { indent: { left: 300 } }),
-  new Paragraph({ children: [new TextRun({ text: "Solution space:", bold: true, font: FONT })], spacing: { before: 100 } }),
-  ...space(8),
-], PR_FILL, GBORDER));
+body.push(PSET("Problem Set 2 · Motion Defined by x(t)"));
+body.push(...pairs(2));
 
-// ---------- Problem Set 3 ----------
+// ---------- integrating a(t) ----------
 body.push(DIVIDER());
-body.push(PSET("Problem Set 3 · Integrating the Acceleration"));
-body.push(stripeBox([
-  exampleTitle("3.1", "Acceleration Given as a Function of Time"),
-  P("A particle starts from x = 0 with v = 2 m/s at t = 0. Its acceleration is a = 6t m/s². Determine its velocity and position at t = 3 s."),
-  new Paragraph({ children: [new TextRun({ text: "Solution:", bold: true, font: FONT })], spacing: { before: 80, after: 40 } }),
-  STEP("Step 1 — Velocity: a = dv/dt, so dv = a dt. Use the initial conditions as limits:"),
-  EQL("e31v"),
-  STEP("Step 2 — Position: v = dx/dt, so dx = v dt:"),
-  EQL("e31x"),
-  STEP("Step 3 — Evaluate at t = 3 s:"),
-  EQL("e31r"),
-  STEP("Step 4 — Check by differentiating back:"),
-  EQL("e31chk"),
-  P("v never changes sign, so the total distance travelled in 3 s also equals 33 m.", { spacing: { after: 0 } }),
-], BLUE, EX_FILL, "BDD7EE"));
+body.push(P("When a(t) is known, go the other way: **integrate**, using the initial conditions as the limits."));
+body.push(DERIV("integrating a(t)", [
+  { text: "Separate a = dv/dt:", eq: "d3_1" },
+  { text: "Integrate from the initial state (t = 0, v = v_{0}):", eq: "d3_2", res: true },
+  { text: "Repeat with v = dx/dt:", eq: "d3_3", res: true },
+]));
 body.push(gap());
-body.push(plainBox([
-  practiceTitle("3.2", "Integrating a(t) and a(x)"),
-  P("(a) A particle starts from rest at x = 0, and its acceleration is a = 4 − 2t m/s². Find its maximum velocity, the time at which it next comes to rest, and its position at that instant."),
-  P("(b) *Challenge — preview of Session 2.* A particle has a = −4x m/s² and is released from rest at x = 0.5 m. Using a = v dv/dx (Eq. 1–6), find its speed as it passes x = 0."),
-  new Paragraph({ children: [new TextRun({ text: "Solution space:", bold: true, font: FONT })], spacing: { before: 100 } }),
-  ...space(8),
-], PR_FILL, GBORDER));
+body.push(PSET("Problem Set 3 · Integrating the Acceleration"));
+body.push(...pairs(3));
 
 // ---------- Section 6 ----------
 body.push(DIVIDER());
@@ -499,33 +423,7 @@ body.push(...bullets([
 
 // ---------- Section 7 Summary ----------
 body.push(DIVIDER());
-body.push(H1("7. Tutorial Problems — Solve in Class"));
-body.push(P("Work in pairs. Each block takes about 20 minutes, and we discuss solutions at the end of the block. Final answers are on the last page; full solutions are posted on the LMS after the session."));
-const TP = (code, lvl, title, text) => [
-  new Paragraph({ keepNext: true, spacing: { before: 100, after: 40 }, children: [
-    new TextRun({ text: code + "  ", bold: true, color: GREEN, font: FONT }), new TextRun({ text: title, bold: true, font: FONT }),
-    new TextRun({ text: "  [" + lvl + "]", italics: true, color: LGREY, size: 19, font: FONT })] }),
-  P(text, { indent: { left: 300 } }),
-];
-const tutBox = (heading, items) => plainBox([
-  new Paragraph({ children: [new TextRun({ text: heading, bold: true, color: GREEN, size: 23, font: FONT })], spacing: { after: 40 } }),
-  ...items.flat()], PR_FILL, GBORDER);
-body.push(tutBox("Block A · Units, Newton's laws and weight  (after Section 3)", [
-  TP("T1.1", "Basic", "Forklift load", "A forklift lifts a 1200 kg pallet. Find the weight of the pallet in N and in lb, and its mass in slugs."),
-  TP("T1.2", "Basic", "Speed conversions", "A tug sails at 25 knots and a truck drives at 60 mi/h. Express the tug's speed in m/s and km/h, and the truck's speed in ft/s and m/s."),
-  TP("T1.3", "Basic", "Dimensional checks", "(a) Show that v² = v_{0}² + 2a(x − x_{0}) is dimensionally homogeneous. (b) A damper produces a force F = cv; give the units of c in SI and US units. (c) Show that the pendulum period T = 2π√(L/g) has units of seconds."),
-  TP("T1.4", "Intermediate", "Elevator scale", "A 75 kg person stands on a bathroom scale in an elevator. Find the scale reading (N) when the elevator (a) accelerates upward at 1.5 m/s², and (b) moves upward while slowing down at 1.5 m/s². Draw the free-body diagram in each case."),
-  TP("T1.5", "Intermediate", "Gravity at the ISS", "The International Space Station orbits about 400 km above the Earth's surface. Taking R = 6370 km and g = 9.81 m/s² at the surface, use Eq. (1–2) to find g at the station's altitude. Why do astronauts appear weightless if gravity is still this strong?"),
-]));
-body.push(gap());
-body.push(tutBox("Block B · Position, velocity and acceleration  (after Section 5)", [
-  TP("T1.6", "Basic", "Reversal and distance", "A particle moves with x = 6t² − t³ (x in m, t in s). Find v(t) and a(t); the time and position of reversal for t > 0; the maximum velocity; and the displacement and total distance travelled from t = 0 to t = 6 s."),
-  TP("T1.7", "Intermediate", "Oscillating particle", "A particle oscillates with x = 3 sin(πt/2) m. Find the maximum speed and the maximum magnitude of the acceleration, and the positions where each occurs. What distance does the particle travel in the first 4 s? Show that a = −(π/2)² x."),
-  TP("T1.8", "Intermediate", "Integrating a(t)", "A particle has a = 6 − 2t m/s². At t = 0, x = 0 and v = −8 m/s. Find v(t) and x(t), the times at which the particle reverses, and the total distance travelled from t = 0 to t = 6 s."),
-  TP("T1.9", "Intermediate", "Reading a v–t graph", "A car accelerates uniformly from rest to 20 m/s in 10 s, travels at 20 m/s for 30 s, then brakes uniformly to rest in 8 s. Sketch the a–t, v–t and x–t curves. Find the acceleration in each phase, the total distance and the average speed."),
-  TP("T1.10", "Challenge", "Spring-like acceleration", "A particle has a = −9x m/s² and passes x = 0 with v = 6 m/s. Using a = v dv/dx (Eq. 1–6), find v as a function of x and the maximum displacement of the particle."),
-]));
-
+body.push(...morePractice("7. More Practice"));
 body.push(DIVIDER());
 body.push(H1("8. Summary"));
 body.push(dataTable(["Eq. No.", "Expression", "Notes"], [
@@ -552,10 +450,10 @@ body.push(gap());
 body.push(plainBox([
   new Paragraph({ children: [new TextRun({ text: "Google Colab: Topic01_IntroDynamics.ipynb", bold: true, color: NAVY, font: FONT })], spacing: { after: 80 } }),
   ...bullets([
-    "Section 1 — Units and weight calculator: mass, g and acceleration → weight and cable tension (Example 1.1); sliders for each input.",
-    "Section 2 — Motion explorer: enter x(t) as a cubic, get v(t) and a(t) symbolically; stacked x–t, v–t, a–t plots with reversal points and total distance (Example 2.1).",
-    "Section 3 — Integrating a(t): sliders for a = A + Bt, v_{0} and x_{0}; exact and numerical solutions plotted together (Example 3.1).",
-    "Section 4 — Practice cells: check Practice 2.2 and 3.2 against your hand solutions.",
+    "Section 1 — Units and weight calculator: mass, g and acceleration → weight and cable tension (Illustrative Problem 1.1); sliders for each input.",
+    "Section 2 — Motion explorer: enter x(t) as a cubic, get v(t) and a(t) symbolically; stacked x–t, v–t, a–t plots with reversal points and total distance (Illustrative Problem 1.4).",
+    "Section 3 — Integrating a(t): sliders for a = A + Bt, v_{0} and x_{0}; exact and numerical solutions plotted together (Illustrative Problem 1.6).",
+    "Section 4 — Practice cells: check Your Turn 1.4 and 1.6 against your hand solutions.",
     "Section 5 — Build it together (last 30 minutes): write weight(), kinematics_from_x() and total_distance() and save them to the course library mec310dyn.py.",
   ]),
   ], KC_FILL, "BFBFBF"));
@@ -571,30 +469,7 @@ body.push(new Paragraph({ spacing: { before: 160 }, children: [
   new TextRun({ text: "Read these sections before the next lecture.", italics: true, font: FONT }),
 ] }));
 
-// ---------- Answers ----------
-body.push(new Paragraph({ children: [new PageBreak()] }));
-body.push(H1("Answers to Practice and Tutorial Problems (for self-check)"));
-body.push(P("Final answers only. Full solutions are expected in your work."));
-body.push(dataTable(["Practice", "Answer"], [
-  ["1.2 (a)", "W = 14.7 kN = 3310 lb"],
-  ["1.2 (b)", "33.3 m/s = 109 ft/s"],
-  ["1.2 (c)", "k in N/m and lb/ft; x = v_{0}t + at³ is **not** homogeneous (the at³ term has units m·s)"],
-  ["1.2 (d)", "T = 22.0 kN (a = 1.2 m/s² upward while the load moves down)"],
-  ["2.2 (a)", "v = 0 at t = 2 s and t = 4 s; a = −6 m/s² and +6 m/s²"],
-  ["2.2 (b)", "Displacement = 36 m; total distance = 44 m (x = 0, 20, 16, 36 m at t = 0, 2, 4, 6 s)"],
-  ["3.2 (a)", "v_{max} = 4 m/s at t = 2 s; at rest again at t = 4 s; x = 10.7 m"],
-  ["3.2 (b)", "v = 1.00 m/s"],
-  ["T1.1", "W = 11.8 kN = 2650 lb; m = 82.2 slug"],
-  ["T1.2", "Tug: 12.9 m/s = 46.3 km/h. Truck: 88.0 ft/s = 26.8 m/s"],
-  ["T1.3", "(a) every term is m²/s² ✓; (b) c in N·s/m = kg/s, and lb·s/ft = slug/s; (c) √(m ÷ m/s²) = s ✓"],
-  ["T1.4", "(a) 848 N; (b) 623 N"],
-  ["T1.5", "g = 8.69 m/s² (88.5% of the surface value); astronauts and station are in free fall together"],
-  ["T1.6", "v = 12t − 3t², a = 12 − 6t; reverses at t = 4 s, x = 32 m; v_{max} = 12 m/s at t = 2 s; displacement 0, distance 64 m"],
-  ["T1.7", "v_{max} = 4.71 m/s at x = 0 (t = 0, 2, 4 s); |a|_{max} = 7.40 m/s² at x = ±3 m (t = 1, 3 s); distance 12 m"],
-  ["T1.8", "v = −8 + 6t − t², x = −8t + 3t² − t³/3; reverses at t = 2 s and 4 s; distance 14.7 m (displacement −12.0 m)"],
-  ["T1.9", "a = 2.0, 0, −2.5 m/s²; distance 780 m; average speed 16.3 m/s"],
-  ["T1.10", "v² = 36 − 9x²; x_{max} = 2.00 m"],
-], [1800, 8666]));
+body.push(...appendix());
 
 // =====================================================================
 const doc = new Document({

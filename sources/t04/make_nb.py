@@ -6,11 +6,11 @@ import mec310dyn
 nb = NB()
 header(nb, "04", "Kinetics of Particles: Newton's Second Law", "Week 2, Session 4 (Wed 13 Jan 2027)",
        "§12.1 (Newton's Second Law, Equations of Motion, Dynamic Equilibrium), §12.2 (Angular Momentum, Radial–Transverse Equations, Gravitation)", [
-    ("1", "Incline explorer: stick or slip? friction and acceleration (Example 1.1)", "θ, μs, μk, P"),
-    ("2", "Connected bodies with a movable pulley, solved with SymPy (Example 1.2)", "m_A, m_B, μk"),
-    ("3", "ROV with drag: exact solution vs numerical simulation (Example 2.1)", "c, net weight"),
-    ("4", "Tangential–normal: swinging crane load; banked-curve speed window (Examples 3.1, 3.2)", "θ₀, L; R, μs"),
-    ("5", "Radial–transverse: collar on a rotating rod; puck on a string (Examples 4.1, 4.2)", "θ̇, r₀"),
+    ("1", "Incline explorer: stick or slip? friction and acceleration (Illustrative Problem 4.1)", "θ, μs, μk, P"),
+    ("2", "Connected bodies with a movable pulley, solved with SymPy (Illustrative Problem 4.2)", "m_A, m_B, μk"),
+    ("3", "ROV with drag: exact solution vs numerical simulation (Illustrative Problem 4.4)", "c, net weight"),
+    ("4", "Tangential–normal: swinging crane load; banked-curve speed window (Illustrative Problems 4.5, 4.6)", "θ₀, L; R, μs"),
+    ("5", "Radial–transverse: collar on a rotating rod; puck on a string (Illustrative Problems 4.7, 4.8)", "θ̇, r₀"),
     ("6", "Practice problems — check your hand solutions", "—"),
     ("7", "**Build it together (last 30 min)** — incline_block(), banked_curve(), simulate_force()", "—"),
 ])
@@ -20,7 +20,7 @@ nb.md(r"""
 ---
 ## Section 1 — Incline Explorer: Stick or Slip?
 
-Example 1.1: a 120 kg crate on a ramp. **First** find the friction needed to hold the crate and compare it with μs N; **only if** it is too small does the crate slide, with friction μk N against the motion.
+Illustrative Problem 4.1: a 120 kg crate on a ramp. **First** find the friction needed to hold the crate and compare it with μs N; **only if** it is too small does the crate slide, with friction μk N against the motion.
 The right-hand plot shows the acceleration for every ramp angle: the flat part is where friction holds the crate.
 """)
 nb.code(r"""
@@ -64,7 +64,7 @@ nb.md(r"""
 ---
 ## Section 2 — Connected Bodies with a Movable Pulley
 
-Example 1.2. Unknowns a_A, a_B, T. Three equations: Newton for A, Newton for B, and the **cable constraint** a_A = 2a_B (Topic 02). SymPy solves them together.
+Illustrative Problem 4.2. Unknowns a_A, a_B, T. Three equations: Newton for A, Newton for B, and the **cable constraint** a_A = 2a_B (Topic 02). SymPy solves them together.
 """)
 nb.code(r"""
 # ── Section 2: connected bodies ───────────────────────────────────
@@ -92,7 +92,7 @@ nb.md(r"""
 ---
 ## Section 3 — ROV with Drag: Exact vs Numerical
 
-Example 2.1: m dv/dt = W_net − c v². The exact answer v = v_t tanh(…) exists for this force, but most real forces (drag plus a tether, a thrust that varies with time …) have no formula.
+Illustrative Problem 4.4: m dv/dt = W_net − c v². The exact answer v = v_t tanh(…) exists for this force, but most real forces (drag plus a tether, a thrust that varies with time …) have no formula.
 **solve_ivp** integrates the equation of motion numerically for any force; the two curves should lie on top of each other.
 """)
 nb.code(r"""
@@ -124,9 +124,9 @@ nb.md(r"""
 ---
 ## Section 4 — Tangential and Normal Components
 
-**4a · Swinging crane load (Example 3.1).** The tangential equation gives the pendulum motion, θ̈ = −(g/L) sin θ; the normal equation then gives the cable tension **T = m(g cos θ + Lθ̇²)**. Watch the tension peak each time the load passes the bottom.
+**4a · Swinging crane load (Illustrative Problem 4.5).** The tangential equation gives the pendulum motion, θ̈ = −(g/L) sin θ; the normal equation then gives the cable tension **T = m(g cos θ + Lθ̇²)**. Watch the tension peak each time the load passes the bottom.
 
-**4b · Banked curve (Example 3.2).** The speed window between v_min and v_max for each bank angle.
+**4b · Banked curve (Illustrative Problem 4.6).** The speed window between v_min and v_max for each bank angle.
 """)
 nb.code(r"""
 # ── 4a: swinging load ─────────────────────────────────────────────
@@ -180,8 +180,8 @@ nb.md(r"""
 ---
 ## Section 5 — Radial–Transverse Components and Angular Momentum
 
-**5a · Collar on a rotating smooth rod (Example 4.1).** No radial force, so r̈ = rθ̇² and r = r₀ cosh(θ̇t). The rod must push sideways with F_θ = 2mṙθ̇ (Coriolis).
-**5b · Puck on a string pulled through a hole (Example 4.2).** r v = constant, so v = r₁v₁/r and T = mv²/r ∝ 1/r³.
+**5a · Collar on a rotating smooth rod (Illustrative Problem 4.7).** No radial force, so r̈ = rθ̇² and r = r₀ cosh(θ̇t). The rod must push sideways with F_θ = 2mṙθ̇ (Coriolis).
+**5b · Puck on a string pulled through a hole (Illustrative Problem 4.8).** r v = constant, so v = r₁v₁/r and T = mv²/r ∝ 1/r³.
 """)
 nb.code(r"""
 # ── 5a: collar on a rod ───────────────────────────────────────────
@@ -221,9 +221,9 @@ nb.md(r"""
 
 | Cell | Problem |
 |---|---|
-| 6a | Practice 1.3 — drum pulled up a ramp |
-| 6b | Practice 2.2 — falling ball with drag (numerical) |
-| 6c | Practice 4.3 — satellite in a circular orbit |
+| 6a | Your Turn 4.1 — drum pulled up a ramp |
+| 6b | Your Turn 4.4 — falling ball with drag (numerical) |
+| 6c | More Practice M4.9 — satellite in a circular orbit |
 """)
 nb.code(r"""
 # ── 6a: drum on a ramp ────────────────────────────────────────────
@@ -278,10 +278,10 @@ tests = r'''    tests = {
     }'''
 ref = "\n\n".join(inspect.getsource(f) for f in (mec310dyn.incline_block, mec310dyn.banked_curve, mec310dyn.simulate_force))
 use = r'''
-print('Example 1.1:', mec310dyn.incline_block(120, 20, 0.30, 0.25))
-print('Example 3.2:', mec310dyn.banked_curve(80, 15, 0.25))
+print('Illustrative Problem 4.1:', mec310dyn.incline_block(120, 20, 0.30, 0.25))
+print('Illustrative Problem 4.6:', mec310dyn.banked_curve(80, 15, 0.25))
 t_, x_, v_ = mec310dyn.simulate_force(200, lambda t, x, v: 500 - 20*v*abs(v), t_end=8)
-print(f'Example 2.1: v(8 s) = {v_[-1]:.4f} m/s, depth {x_[-1]:.2f} m')
+print(f'Illustrative Problem 4.4: v(8 s) = {v_[-1]:.4f} m/s, depth {x_[-1]:.2f} m')
 print('Functions in your library so far:', [n for n in dir(mec310dyn) if not n.startswith('_') and callable(getattr(mec310dyn, n)) and n not in ('np', 'sp')])
 '''
 build_section(nb, 7, "S04", "Topic 04: Newton's Second Law", [

@@ -26,12 +26,12 @@ function DERIV(title, rows) {
       { shading: shade(NAVY), borders: hb }),
   ] });
   const body = rows.map((r, i) => {
-    const res = !!r.num;
+    const res = !!r.num || !!r.res;
     const kids = [new Paragraph({ spacing: { after: 40 }, children: [
       new TextRun({ text: CIRC[i] + "  ", bold: true, color: BLUE, font: FONT, size: 24 }), ...runs(r.text, { size: 21 })] })];
     if (r.eq) kids.push(new Paragraph({ spacing: { before: 40, after: 40 }, indent: { left: 360 },
       tabStops: [{ type: TabStopType.RIGHT, position: DL - 340 }],
-      children: [eqRun(r.eq), ...(res ? [new TextRun({ text: `\t(${r.num})`, bold: true, color: NAVY, font: FONT })] : [])] }));
+      children: [eqRun(r.eq), ...(r.num ? [new TextRun({ text: `\t(${r.num})`, bold: true, color: NAVY, font: FONT })] : [])] }));
     const bd = { top: B("BFBFBF"), bottom: B("BFBFBF"), left: B(NAVY), right: B("BFBFBF") };
     const bdR = { top: B("BFBFBF"), bottom: B("BFBFBF"), left: B("BFBFBF"), right: B(NAVY) };
     const blank = Array.from({ length: r.space || 2 }, () => new Paragraph({ children: [new TextRun("")] }));
@@ -51,7 +51,7 @@ function sideColumn(cards, uses) {
   for (const u of uses) {
     const c = cards[u];
     out.push(new Paragraph({ spacing: { before: 80, after: 0 }, keepNext: true, children: [
-      new TextRun({ text: u === "max" ? "" : `(${u})  `, bold: true, color: NAVY, size: 18, font: FONT }),
+      new TextRun({ text: /^\d/.test(u) ? `(${u})  ` : "", bold: true, color: NAVY, size: 18, font: FONT }),
       ...runs(c.label, { italics: true, color: GREY, size: 18 })] }));
     out.push(new Paragraph({ spacing: { before: 20, after: 40 }, children: [eqRun(c.key)] }));
   }

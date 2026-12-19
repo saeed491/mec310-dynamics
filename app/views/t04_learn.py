@@ -27,7 +27,7 @@ if sec.startswith("1"):
     eq(r"\sum F_x = m a_x,\qquad \sum F_y = m a_y", "4–3")
     eq(r"F \le \mu_s N\ (\text{no slip}),\qquad F = \mu_k N\ (\text{sliding})", "4–4")
     st.markdown('<div class="warn"><b>Check for sliding first.</b> Static friction is only as large as needed. Find the friction that would hold the body and compare it with μ<sub>s</sub>N.</div>', unsafe_allow_html=True)
-    st.markdown("#### Try it: crate on a stern ramp (Example 1.1)")
+    st.markdown("#### Try it: crate on a stern ramp (Illustrative Problem 4.1)")
     c = st.columns(5); m = c[0].slider("m (kg)", 10, 500, 120, 10); th = c[1].slider("θ (deg)", 0, 60, 20); mus = c[2].slider("μs", 0.0, 1.0, 0.30, 0.01)
     muk = c[3].slider("μk", 0.0, 1.0, 0.25, 0.01); P = c[4].slider("P up the ramp (N)", 0, 2000, 0, 10)
     r = incline_block(m, th, mus, min(muk, mus), P=P)
@@ -41,7 +41,7 @@ if sec.startswith("1"):
 elif sec.startswith("2"):
     st.markdown("Write **one equation per body**, then add the **cable constraint** from Topic 02. With a movable pulley the free end moves twice as far as the pulley.")
     eq(r"(x_P - x_A) + 2y_B = \text{const} \;\Rightarrow\; a_A = 2a_B")
-    st.markdown("#### Try it: deck block pulled by a hanging load (Example 1.2)")
+    st.markdown("#### Try it: deck block pulled by a hanging load (Illustrative Problem 4.2)")
     c = st.columns(3); mA = c[0].slider("m_A (kg)", 5, 200, 50, 5); mB = c[1].slider("m_B (kg)", 5, 200, 40, 5); mu = c[2].slider("μ (A on deck)", 0.0, 0.8, 0.20, 0.01)
     if mB*G/2 <= mu*mA*G:
         st.info(f"No motion: at rest the cable pulls A with m_B g/2 = {mB*G/2:.1f} N, which friction (up to {mu*mA*G:.1f} N) can hold.")
@@ -53,7 +53,7 @@ elif sec.startswith("2"):
 elif sec.startswith("3"):
     st.markdown("Drag opposes the velocity and grows with speed, so a = F(v)/m: the **a = f(v)** case of Topic 02. The **terminal velocity** is where ΣF = 0.")
     eq(r"m\frac{dv}{dt} = W_{net} - c v^2,\qquad v_t = \sqrt{W_{net}/c},\qquad v = v_t\tanh\!\left(\frac{\sqrt{W_{net}c}}{m}t\right)")
-    st.markdown("#### Try it: ROV descending (Example 2.1)")
+    st.markdown("#### Try it: ROV descending (Illustrative Problem 4.4)")
     c = st.columns(3); m = c[0].slider("m (kg)", 20, 1000, 200, 10); W = c[1].slider("W − buoyancy (N)", 50, 3000, 500, 50); cc = c[2].slider("c (N·s²/m²)", 1, 100, 20)
     vt = np.sqrt(W/cc); kk = np.sqrt(W*cc)/m; tend = 4/kk
     t, x, v = simulate_force(m, lambda tt, xx, vv: W - cc*vv*abs(vv), t_end=tend, n=200)
@@ -83,7 +83,7 @@ elif sec.startswith("5"):
     eq(r"H_O = m r v_\theta = m r^2\dot\theta,\qquad \sum M_O = \dot H_O", "4–7, 4–8")
     eq(r"\text{central force}: \quad r^2\dot\theta = \text{const},\qquad r_1 v_1 = r_2 v_2", "4–9")
     eq(r"F = \frac{GMm}{r^2},\qquad GM = gR^2", "4–10")
-    st.markdown("#### Try it: puck on a string pulled through a hole (Example 4.2)")
+    st.markdown("#### Try it: puck on a string pulled through a hole (Illustrative Problem 4.8)")
     c = st.columns(4); m = c[0].slider("m (kg)", 0.1, 2.0, 0.3, 0.1); r1 = c[1].slider("r₁ (m)", 0.2, 2.0, 0.8, 0.1); v1 = c[2].slider("v₁ (m/s)", 0.5, 5.0, 2.0, 0.1)
     r2 = c[3].slider("r₂ (m)", 0.05, 2.0, 0.4, 0.05)
     v2 = r1*v1/r2; rr = np.linspace(min(r1, r2), max(r1, r2), 100)
@@ -109,21 +109,21 @@ elif sec.startswith("6"):
         st.markdown(f"- {s}")
 
 else:
-    ex = st.selectbox("Example", ["1.1 Crate on a stern ramp", "1.2 Deck block and movable pulley", "2.1 ROV with drag", "3.1 Swinging crane load", "3.2 Banked port road",
-                                  "4.1 Collar on a rotating rod", "4.2 Angular momentum: puck and satellite"])
-    if ex.startswith("1.1"):
+    ex = st.selectbox("Illustrative Problem", ["4.1 Crate on a stern ramp", "4.2 Deck block and movable pulley", "4.4 ROV with drag", "4.5 Swinging crane load", "4.6 Banked port road",
+                                  "4.7 Collar on a rotating rod", "4.8 Angular momentum: puck and satellite"])
+    if ex.startswith("4.1"):
         st.latex(r"N = 1106\ \mathrm N;\ \ mg\sin20^\circ = 402.6 > \mu_sN = 331.9 \Rightarrow \text{slides};\ \ a = 1.05\ \mathrm{m/s^2}\ \text{down}")
         st.latex(r"\text{up at } 0.5\ \mathrm{m/s^2}: P = 739\ \mathrm N;\qquad \text{hold}: P_{min} = 70.8\ \mathrm N")
-    elif ex.startswith("1.2"):
+    elif ex.startswith("4.2"):
         st.latex(r"a_A = 2a_B;\ \ T - 98.1 = 50a_A;\ \ 392.4 - 2T = 40a_B \Rightarrow a_B = 0.818,\ a_A = 1.64\ \mathrm{m/s^2},\ T = 180\ \mathrm N")
-    elif ex.startswith("2.1"):
+    elif ex.startswith("4.4"):
         st.latex(r"200\dot v = 500 - 20v^2:\ v_t = 5.00\ \mathrm{m/s},\ v = 5\tanh(0.5t),\ 95\%\ \text{at}\ 3.66\ \mathrm s,\ x = 11.6\ \mathrm m")
-    elif ex.startswith("3.1"):
+    elif ex.startswith("4.5"):
         st.latex(r"T = m\left(g\cos\theta + \frac{v^2}{L}\right) = 187\ \mathrm{kN}\ (20^\circ,\ 1.2\ \mathrm{m/s});\ \ a_t = -3.36\ \mathrm{m/s^2};\ \ T_{bottom} = 222\ \mathrm{kN} = 1.13\,mg")
-    elif ex.startswith("3.2"):
+    elif ex.startswith("4.6"):
         r = banked_curve(80, 15, 0.25)
         st.latex(rf"v_{{design}} = {r['v_design']:.1f},\quad v_{{max}} = {r['v_max']:.1f},\quad v_{{min}} = {r['v_min']:.2f}\ \mathrm{{m/s}}")
-    elif ex.startswith("4.1"):
+    elif ex.startswith("4.7"):
         st.latex(r"\ddot r = 16r;\ \ \dot r = 4\sqrt{r^2 - 0.04} = 2.26\ \mathrm{m/s};\ \ F_\theta = 2m\dot r\dot\theta = 9.05\ \mathrm N;\ \ t = 0.441\ \mathrm s")
     else:
         st.latex(r"v_2 = \frac{0.8(2)}{0.4} = 4.00\ \mathrm{m/s},\ T: 1.50 \to 12.0\ \mathrm N;\qquad v_A = \frac{6970(8.00)}{8855} = 6.30\ \mathrm{km/s}")

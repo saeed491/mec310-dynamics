@@ -221,7 +221,7 @@ body.push(NOTICE("📝 Assignment 1 — due next session", [
   "**Due:** Monday 11 January 2027, 13:30 — start of Session 3. Problems 3–5 use today's material (a = f(v), several particles, graphical method).",
   "**Submit:** hard copy in class, and your Colab notebook link (Problem 7) on the LMS. Late work loses 10% per day.",
 ]));
-body.push(NEXT("Session 3 (Mon 11 Jan) — Topic 03: Curvilinear Motion of Particles, §11.4–11.5 (rectangular components, projectiles, tangential–normal and radial–transverse components). Assignment 2 is issued."));
+body.push(NEXT("Session 3 (Mon 11 Jan) — Topic 03: Curvilinear Motion of Particles, §11.4–11.5 (rectangular components, projectiles, tangential–normal and radial–transverse components). Assignment 2 is issued, and the **course project (Port Machinery Dynamics)** is announced."));
 
 // ---------- Answers ----------
 body.push(...appendix());

@@ -183,7 +183,7 @@ body.push(COLABBOX("Topic06_ImpulseMomentum.ipynb", [
   "Section 8 — Practice (Your Turn checks). Section 9 — Build it together: impulse_of_force(), direct_impact(), oblique_impact().",
 ]));
 body.push(gap());
-body.push(NEXT("Session 7 (Mon 25 Jan) — **Midterm Exam (Chapters 11–13)** and **Project Launch**. Assignment 3 due at 13:30; Assignment 4 issued. Bring a calculator; a formula sheet is provided."));
+body.push(NEXT("Session 7 (Mon 25 Jan) — **Midterm Exam (Chapters 11–13)**. Assignment 3 due at 13:30; Assignment 4 issued. Bring a calculator; a formula sheet is provided."));
 
 body.push(...appendix());
 

@@ -35,7 +35,7 @@ ASSIGNMENTS = [
     ("A1", "T01–T02 Introduction; rectilinear motion", "2027-01-04", "2027-01-11", "assignments/MEC310_Assignment1.docx"),
     ("A2", "T03–T04 Curvilinear motion; Newton's 2nd law", "2027-01-11", "2027-01-18", "assignments/MEC310_Assignment2.docx"),
     ("A3", "T05–T06 Work–energy; impulse–momentum", "2027-01-18", "2027-01-25", "assignments/MEC310_Assignment3.docx"),
-    ("A4", "T07 Systems of particles", "2027-01-25", "2027-02-01", ""),
+    ("A4", "T07 Systems of particles", "2027-01-25", "2027-02-01", "assignments/MEC310_Assignment4.docx"),
     ("A5", "T08–T09 Rigid-body kinematics and kinetics", "2027-02-01", "2027-02-08", ""),
     ("A6", "T10 Rigid-body energy and momentum (short set)", "2027-02-08", "2027-02-10", ""),
 ]
@@ -47,6 +47,7 @@ MATERIALS = {
     "T04": ("Newton's Second Law", "notes/Topic04_LectureNotes.docx", "notebooks/Topic04_NewtonsSecondLaw.ipynb"),
     "T05": ("Work and Energy", "notes/Topic05_LectureNotes.docx", "notebooks/Topic05_WorkEnergy.ipynb"),
     "T06": ("Impulse, Momentum and Impact", "notes/Topic06_LectureNotes.docx", "notebooks/Topic06_ImpulseMomentum.ipynb"),
+    "T07": ("Systems of Particles", "notes/Topic07_LectureNotes.docx", "notebooks/Topic07_SystemsOfParticles.ipynb"),
 }
 TOPICS_READY = set(MATERIALS)
 

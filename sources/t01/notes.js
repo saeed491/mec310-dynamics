@@ -207,9 +207,9 @@ body.push(H2("1.3 Course Map — 6-Week Intensive Semester"));
 body.push(P("The course runs over **6 weeks**, with two 3.5-hour sessions per week (12 sessions): **10 teaching sessions**, one midterm session and one session for project presentations and the final exam. Each teaching session is 3 hours of lecture followed by a 30-minute hands-on **Colab build**, in which we write Python functions together for that session's topic."));
 body.push(dataTable(["Week", "Session 1", "Session 2", "Chapter"], [
   ["1", "S1 · T01 Introduction to dynamics", "S2 · T02 Rectilinear motion; several particles", "11"],
-  ["2", "S3 · T03 Curvilinear motion", "S4 · T04 Newton's second law (Quiz 1)", "11–12"],
+  ["2", "S3 · T03 Curvilinear motion; project announced", "S4 · T04 Newton's second law (Quiz 1)", "11–12"],
   ["3", "S5 · T05 Work and energy", "S6 · T06 Impulse, momentum and impact", "13"],
-  ["4", "S7 · Midterm exam (Ch. 11–13); project launch", "S8 · T07 Systems of particles", "14"],
+  ["4", "S7 · Midterm exam (Ch. 11–13)", "S8 · T07 Systems of particles; project check 1", "14"],
   ["5", "S9 · T08 Kinematics of rigid bodies", "S10 · T09 Rigid bodies: forces and accelerations (Quiz 2)", "15–16"],
   ["6", "S11 · T10 Rigid bodies: energy and momentum", "S12 · Project presentations and final exam", "17"],
 ], [900, 4083, 4083, 1400]));

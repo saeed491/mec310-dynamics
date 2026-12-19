@@ -9,7 +9,7 @@ Install in Colab:  !pip install -q git+https://github.com/saeed491/mec310-dynami
 import numpy as np
 import sympy as sp
 
-__version__ = "0.6.1"          # bump the minor version after every session (0.2.0 after Session 2, ...)
+__version__ = "0.7.0"          # bump the minor version after every session (0.2.0 after Session 2, ...)
 SESSIONS_INCLUDED = ["S01 Topic 01 — Introduction to Dynamics",
                      "S02 Topic 02 — Rectilinear Motion & Several Particles",
                      "S03 Topic 03 — Curvilinear Motion of Particles",
@@ -274,3 +274,41 @@ def oblique_impact(mA, vA, angA_deg, mB, vB, angB_deg, e):
 
 
 # ===== Session 8 — Topic 07: Systems of Particles =====  (added in class on Wed 27 Jan)
+
+def mass_centre(masses, positions):
+    """Mass centre of a system of particles (Eq. 7-3): r̄ = Σ m_i r_i / Σ m_i.
+    positions: list of (x, y) or (x, y, z) tuples, one per mass. Returns a numpy array."""
+    m = np.asarray(masses, dtype=float); r = np.asarray(positions, dtype=float)
+    return (m[:, None] * r).sum(axis=0) / m.sum()
+
+
+def system_momentum(masses, velocities, positions=None):
+    """Linear momentum L = Σ m v = m v̄ (Eqs. 7-4, 7-5) and, if positions are given, the angular momentum about the
+    origin H_O = Σ r × m v (z-component in 2D). Returns dict: L (array), v_G (array), m_total, and H_O when positions are given."""
+    m = np.asarray(masses, dtype=float); v = np.asarray(velocities, dtype=float)
+    Lv = (m[:, None] * v).sum(axis=0); out = {"L": Lv, "v_G": Lv / m.sum(), "m_total": float(m.sum())}
+    if positions is not None:
+        r = np.asarray(positions, dtype=float)
+        if r.shape[1] == 2:
+            out["H_O"] = float(np.sum(m * (r[:, 0] * v[:, 1] - r[:, 1] * v[:, 0])))
+        else:
+            out["H_O"] = np.cross(r, m[:, None] * v).sum(axis=0)
+    return out
+
+
+def stream_force(m_dot, v_in, v_out):
+    """Steady stream (Eq. 7-9): the force the device exerts ON the fluid is ΣF = ṁ (v_out − v_in).
+    v_in, v_out: velocity vectors (tuples) of the stream entering and leaving. Returns dict:
+    F_on_fluid, F_on_device (= −F_on_fluid), magnitude."""
+    F = m_dot * (np.asarray(v_out, dtype=float) - np.asarray(v_in, dtype=float))
+    return {"F_on_fluid": F, "F_on_device": -F, "magnitude": float(np.linalg.norm(F))}
+
+
+def rocket_velocity(u, m0, m_dot, t, g=9.81, v0=0.0):
+    """Vertical flight of a body ejecting mass at rate m_dot with relative speed u (Eq. 7-11):
+    v = v0 + u ln(m0 / (m0 − m_dot t)) − g t. Returns dict: v, m, thrust (= m_dot u), a (at time t)."""
+    m = m0 - m_dot * t
+    if m <= 0:
+        raise ValueError("all the mass has been ejected before time t")
+    return {"v": float(v0 + u * np.log(m0 / m) - g * t), "m": float(m), "thrust": float(m_dot * u),
+            "a": float(m_dot * u / m - g)}

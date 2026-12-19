@@ -313,7 +313,7 @@ build_section(nb, 9, "S06", "Topic 06: Impulse, Momentum and Impact", [
 
 nb.md(r"""
 ---
-**Next session (Mon 25 Jan): Midterm Exam (Chapters 11–13) and Project Launch.** Assignment 3 is due at 13:30.
+**Next session (Mon 25 Jan): Midterm Exam (Chapters 11–13).** Assignment 3 is due at 13:30.
 Your course library now has a function for every type of midterm problem: use it to **check** your practice answers, not to replace the working.
 """)
 nb.save("Topic06_ImpulseMomentum.ipynb")

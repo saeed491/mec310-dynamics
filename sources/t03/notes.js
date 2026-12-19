@@ -28,6 +28,10 @@ body.push(NOTICE("📝 Assignment 1 collected today · Assignment 2 issued today
   "**Assignment 2** (Topics 03–04) is issued today and is due on **Monday 18 January 2027, 13:30**.",
 ]));
 
+body.push(NOTICE("🏗️ Course project announced today — Port Machinery Dynamics", [
+  "Teams of 3–4 model one real port machine (crane sway, ship berthing, lifeboat launch, generator piston or level-luffing linkage) by hand and in Python, find its operating window, and check it in a simulation package. 15% of the course.",
+  "Form your team by Session 4. **Proposal due Session 5 (Mon 18 Jan)**; progress checks in Sessions 8 and 10; report and presentation in Session 12 (Wed 10 Feb). Brief and starter notebook: course app → Course project.",
+]));
 body.push(NOTICE("✏️ How these notes work", [
   "Each concept is followed by **problem pairs**. The **Illustrative Problem** (blue) is solved step by step in class. The **Your Turn** problem (green) uses the same method on a new situation: solve it in the working space, then compare with the full solution at the end of these notes.",
   "**Board layout.** Derivations have two columns: the derivation on the left as it goes on the board, an empty column on the right where you derive it yourself. Problem boxes have the main board on the left and a side board on the right with the **equations needed**.",

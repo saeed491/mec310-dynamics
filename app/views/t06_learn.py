@@ -30,7 +30,7 @@ if sec.startswith("1"):
 elif sec.startswith("2"):
     eq(r"\sum m\mathbf v_1 = \sum m\mathbf v_2\qquad(\text{no external impulse})", "6–4")
     st.markdown('<div class="warn"><b>Momentum is conserved; kinetic energy usually is not.</b> Never use conservation of energy across an impact unless e = 1.</div>', unsafe_allow_html=True)
-    st.markdown("#### Try it: pallet dropped onto a moving wagon (Example 2.2)")
+    st.markdown("#### Try it: pallet dropped onto a moving wagon (Illustrative Problem 6.4)")
     c = st.columns(3); W = c[0].slider("wagon (t)", 1, 40, 6); Pm = c[1].slider("pallet (t)", 0.5, 40.0, 2.0, 0.5); v = c[2].slider("wagon speed (m/s)", 0.2, 4.0, 1.5, 0.1)
     v2 = W*v/(W + Pm); T1 = 0.5*W*1000*v**2; T2 = 0.5*(W + Pm)*1000*v2**2
     fig = go.Figure([go.Bar(name="before", x=["momentum (t·m/s)", "kinetic energy (kJ)"], y=[W*v, T1/1000], marker_color=NAVY),
@@ -40,7 +40,7 @@ elif sec.startswith("2"):
 
 elif sec.startswith("3"):
     eq(r"m_Av_A + m_Bv_B = m_Av_A' + m_Bv_B'", "6–5"); eq(r"e = \frac{v_B' - v_A'}{v_A - v_B}", "6–6"); eq(r"e = \sqrt{h_2/h_1}\ \ (\text{drop test})", "6–7")
-    st.markdown("#### Try it: head-on impact (Example 3.1)")
+    st.markdown("#### Try it: head-on impact (Illustrative Problem 6.5)")
     c = st.columns(5); mA = c[0].slider("m_A (kg)", 0.1, 10.0, 2.0, 0.1); vA = c[1].slider("v_A (m/s)", -10.0, 10.0, 6.0, 0.5)
     mB = c[2].slider("m_B (kg)", 0.1, 10.0, 3.0, 0.1); vB = c[3].slider("v_B (m/s)", -10.0, 10.0, -2.0, 0.5); e = c[4].slider("e", 0.0, 1.0, 0.6, 0.05)
     if vA <= vB:
@@ -55,7 +55,7 @@ elif sec.startswith("3"):
 elif sec.startswith("4"):
     eq(r"(v_A')_t = (v_A)_t,\quad (v_B')_t = (v_B)_t;\qquad n:\ \text{momentum and } e", "6–8")
     st.markdown("Smooth bodies exchange impulse only along the **line of impact n**, so tangential components do not change. A bounce off a fixed floor is the limit m_B → ∞.")
-    st.markdown("#### Try it: two spheres (Example 4.1)")
+    st.markdown("#### Try it: two spheres (Illustrative Problem 6.6)")
     c = st.columns(3); ang = c[0].slider("angle of v_A to n (deg)", 0, 80, 30); e = c[1].slider("e", 0.0, 1.0, 0.8, 0.05); ratio = c[2].slider("m_B / m_A", 0.2, 5.0, 1.0, 0.1)
     r = oblique_impact(0.2, 4.0, ang, 0.2*ratio, 0.0, 0.0, e); a = np.radians(ang); aA2 = np.radians(r["angA2_deg"])
     fig = go.Figure()
@@ -69,7 +69,7 @@ elif sec.startswith("4"):
 
 elif sec.startswith("5"):
     st.markdown("Split the problem into stages and use **one principle per stage**: energy where only conservative forces work, **momentum across every impact**, work–energy where friction or resistance acts.")
-    st.markdown("#### Try it: pile driver (Example 5.1)")
+    st.markdown("#### Try it: pile driver (Illustrative Problem 6.8)")
     c = st.columns(4); h = c[0].slider("drop (m)", 0.2, 5.0, 2.0, 0.1); mH = c[1].slider("hammer (kg)", 100, 3000, 500, 50); mP = c[2].slider("pile (kg)", 20, 2000, 100, 10); R = c[3].slider("resistance (kN)", 20, 1000, 150, 10)
     e = st.slider("e (hammer–pile)", 0.0, 0.5, 0.0, 0.05)
     vH = np.sqrt(2*G*h); r = direct_impact(mH, vH, mP, 0, e)
@@ -98,21 +98,21 @@ elif sec.startswith("6"):
         st.markdown(f"- {s}")
 
 elif sec.startswith("7"):
-    ex = st.selectbox("Example", ["1.1 Tug stopping a ship", "1.2 Crate pushed by P = 25t", "1.3 Average force in a collision", "2.1 Sailor jumping from a boat", "2.2 Pallet on a wagon",
-                                  "3.1 Head-on impact", "4.1 Two equal spheres", "4.2 Ball off a smooth deck", "5.1 Pile driver"])
-    lat = {"1.1": r"4\times10^7(2) - 4\times10^5 t = 0 \Rightarrow t = 200\ \mathrm s;\quad d = 200\ \mathrm m",
-           "1.2": r"t_1 = 3.14\ \mathrm s;\quad \int_{3.14}^{6}(25t - 58.86)\,dt = 20v \Rightarrow v = 7.92\ \mathrm{m/s}",
-           "1.3": r"F_{avg} = \frac{1500(13.89 + 1.389)}{0.12} = 191\ \mathrm{kN}",
-           "2.1": r"0 = 60(3) + 200v_B \Rightarrow v_B = -0.90\ \mathrm{m/s}",
-           "2.2": r"v = \frac{6(1.5)}{8} = 1.125\ \mathrm{m/s};\quad 1.69\ \mathrm{kJ}\ \text{lost}",
-           "3.1": r"v_A' = -1.68,\ v_B' = 3.12\ \mathrm{m/s};\ 24.6\ \mathrm J\ \text{lost};\quad e_{drop} = 0.775",
-           "4.1": r"v_A' = 2.03\ \mathrm{m/s}\ \text{at } 80.2^\circ;\quad v_B' = 3.12\ \mathrm{m/s}\ \text{along } n",
-           "4.2": r"v' = 8.58\ \mathrm{m/s}\ \text{at } 26.7^\circ\ \text{to the deck}",
-           "5.1": r"v_H = 6.26 \to v = 5.22\ \mathrm{m/s} \to d = 56.7\ \mathrm{mm}"}
-    st.latex(lat[ex[:3]])
+    ex = st.selectbox("Illustrative Problem", ["6.1 Tug stopping a ship", "6.2 Crate pushed by P = 25t", "6.3 Average force in a collision", "M6.1 Sailor jumping from a boat", "6.4 Pallet on a wagon",
+                                  "6.5 Head-on impact", "6.6 Two equal spheres", "6.7 Ball off a smooth deck", "6.8 Pile driver"])
+    lat = {"6.1": r"4\times10^7(2) - 4\times10^5 t = 0 \Rightarrow t = 200\ \mathrm s;\quad d = 200\ \mathrm m",
+           "6.2": r"t_1 = 3.14\ \mathrm s;\quad \int_{3.14}^{6}(25t - 58.86)\,dt = 20v \Rightarrow v = 7.92\ \mathrm{m/s}",
+           "6.3": r"F_{avg} = \frac{1500(13.89 + 1.389)}{0.12} = 191\ \mathrm{kN}",
+           "M6.1": r"0 = 60(3) + 200v_B \Rightarrow v_B = -0.90\ \mathrm{m/s}",
+           "6.4": r"v = \frac{6(1.5)}{8} = 1.125\ \mathrm{m/s};\quad 1.69\ \mathrm{kJ}\ \text{lost}",
+           "6.5": r"v_A' = -1.68,\ v_B' = 3.12\ \mathrm{m/s};\ 24.6\ \mathrm J\ \text{lost};\quad e_{drop} = 0.775",
+           "6.6": r"v_A' = 2.03\ \mathrm{m/s}\ \text{at } 80.2^\circ;\quad v_B' = 3.12\ \mathrm{m/s}\ \text{along } n",
+           "6.7": r"v' = 8.58\ \mathrm{m/s}\ \text{at } 26.7^\circ\ \text{to the deck}",
+           "6.8": r"v_H = 6.26 \to v = 5.22\ \mathrm{m/s} \to d = 56.7\ \mathrm{mm}"}
+    st.latex(lat[ex.split()[0]])
 
 else:
-    st.markdown("One problem from each topic of Chapters 11–13 (notes, Section 7 Block B). Work them on paper; reveal the answers to check.")
+    st.markdown("One problem from each topic of Chapters 11–13 (notes, Section 7: R1–R5 and Your Turn 6.5). Work them on paper; reveal the answers to check.")
     probs = [("R1 · T02", "A boat switches off its engine at 8 m/s and slows with a = −0.02v². How far and how long until 2 m/s?", "x = 69.3 m; t = 18.8 s"),
              ("R2 · T03", "A ball is thrown horizontally at 25 m/s from a 20 m cliff. Where does it land, and with what speed and angle?", "50.5 m; 31.9 m/s at 38.4° below the horizontal"),
              ("R3 · T03", "Radar: r = 500 m, ṙ = 20 m/s, r̈ = 1 m/s², θ̇ = 0.04 rad/s, θ̈ = 0.002 rad/s². Speed and acceleration?", "v = 28.3 m/s; a = 2.61 m/s²"),

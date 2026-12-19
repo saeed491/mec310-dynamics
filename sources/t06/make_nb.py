@@ -7,12 +7,12 @@ nb = NB()
 header(nb, "06", "Kinetics of Particles: Impulse, Momentum and Impact", "Week 3, Session 6 (Wed 20 Jan 2027)",
        "§13.3 (Impulse and Momentum, Impulsive Motion), §13.4 (Direct and Oblique Central Impact, Multiple Principles)", [
     ("1", "Impulse as area: same impulse, different pulses and peak forces", "impulse, contact time"),
-    ("2", "Crate pushed by P = 25t: stick, then slip (Example 1.2)", "μs, μk, rate"),
-    ("3", "Conservation of momentum: pallet dropped on a wagon (Example 2.2)", "masses, speed"),
-    ("4", "Direct impact explorer: velocities and energy loss vs e (Example 3.1)", "m, v, e"),
-    ("5", "Oblique impact: vector diagram (Example 4.1)", "angle, e, masses"),
+    ("2", "Crate pushed by P = 25t: stick, then slip (Illustrative Problem 6.2)", "μs, μk, rate"),
+    ("3", "Conservation of momentum: pallet dropped on a wagon (Illustrative Problem 6.4)", "masses, speed"),
+    ("4", "Direct impact explorer: velocities and energy loss vs e (Illustrative Problem 6.5)", "m, v, e"),
+    ("5", "Oblique impact: vector diagram (Illustrative Problem 6.6)", "angle, e, masses"),
     ("6", "Bouncing ball and the drop test", "h₀, e"),
-    ("7", "Pile driver: energy → momentum → work–energy (Example 5.1)", "drop, masses, resistance"),
+    ("7", "Pile driver: energy → momentum → work–energy (Illustrative Problem 6.8)", "drop, masses, resistance"),
     ("8", "Practice problems and midterm review checks", "—"),
     ("9", "**Build it together (last 30 min of teaching)** — impulse_of_force(), direct_impact(), oblique_impact()", "—"),
 ])
@@ -54,7 +54,7 @@ nb.md(r"""
 ---
 ## Section 2 — Crate Pushed by a Growing Force
 
-Example 1.2: P = 25t on a 20 kg crate. Nothing moves until P reaches μs mg; after that, impulse and momentum from t₁ gives v(t). The numerical solution (solve_ivp) must agree.
+Illustrative Problem 6.2: P = 25t on a 20 kg crate. Nothing moves until P reaches μs mg; after that, impulse and momentum from t₁ gives v(t). The numerical solution (solve_ivp) must agree.
 """)
 nb.code(r"""
 # ── Section 2: stick, then slip ───────────────────────────────────
@@ -82,7 +82,7 @@ nb.md(r"""
 ---
 ## Section 3 — Conservation of Momentum: Pallet on a Wagon
 
-Example 2.2. Horizontal momentum is conserved; kinetic energy is not. The lost energy goes into friction while the pallet is brought up to the wagon's speed.
+Illustrative Problem 6.4. Horizontal momentum is conserved; kinetic energy is not. The lost energy goes into friction while the pallet is brought up to the wagon's speed.
 """)
 nb.code(r"""
 # ── Section 3: pallet on a wagon ──────────────────────────────────
@@ -109,7 +109,7 @@ nb.md(r"""
 ---
 ## Section 4 — Direct Central Impact Explorer
 
-Example 3.1. Momentum (Eq. 6–5) + restitution (Eq. 6–6) give two linear equations, solved here by SymPy. The right-hand plot shows how the velocities after impact and the energy loss change as e goes from 0 (plastic) to 1 (elastic).
+Illustrative Problem 6.5. Momentum (Eq. 6–5) + restitution (Eq. 6–6) give two linear equations, solved here by SymPy. The right-hand plot shows how the velocities after impact and the energy loss change as e goes from 0 (plastic) to 1 (elastic).
 """)
 nb.code(r"""
 # ── Section 4: direct impact ──────────────────────────────────────
@@ -145,7 +145,7 @@ nb.md(r"""
 ---
 ## Section 5 — Oblique Impact
 
-Example 4.1. Resolve along n (line of centres) and t. The t-components do not change; along n use momentum and e. With **equal masses and e = 1**, the two spheres always leave at 90° to each other — try it.
+Illustrative Problem 6.6. Resolve along n (line of centres) and t. The t-components do not change; along n use momentum and e. With **equal masses and e = 1**, the two spheres always leave at 90° to each other — try it.
 """)
 nb.code(r"""
 # ── Section 5: oblique impact ─────────────────────────────────────
@@ -204,7 +204,7 @@ nb.md(r"""
 ---
 ## Section 7 — Pile Driver: One Principle per Stage
 
-Example 5.1. Energy for the fall, momentum for the impact (e), work–energy for the penetration. Compare with the **wrong** method that uses energy straight through the impact.
+Illustrative Problem 6.8. Energy for the fall, momentum for the impact (e), work–energy for the penetration. Compare with the **wrong** method that uses energy straight through the impact.
 """)
 nb.code(r"""
 # ── Section 7: pile driver ────────────────────────────────────────
@@ -239,7 +239,7 @@ nb.md(r"""
 
 | Cell | Problem |
 |---|---|
-| 8a | Practice 1.4 — impulse and average forces |
+| 8a | Your Turn 6.1 — impulse and average forces |
 | 8b | T6.1 — half-sine pulse (symbolic impulse) |
 | 8c | Midterm review R1–R6 — one line each |
 """)
@@ -266,6 +266,7 @@ vA2 = (3*5 - 2*0.5*5)/5; print('R6  v_A\' =', vA2, ', v_B\' =', vA2 + 2.5, ' m/s
 todo = r'''
 def impulse_of_force(F_expr, t1, t2, t=sp.symbols('t', real=True)):
     """Imp = ∫ F dt from t1 to t2 (Eq. 6-1), N·s. F_expr: number or SymPy expression in t."""
+    t = next((s for s in sp.sympify(F_expr).free_symbols if s.name == t.name), t)  # given: accept sp.symbols("t") too
     # TODO: integrate and return a float
     raise NotImplementedError
 
@@ -299,8 +300,8 @@ ref = "\n\n".join(inspect.getsource(f) for f in (mec310dyn.impulse_of_force, mec
 use = r'''
 t = sp.symbols('t', real=True)
 print('A3 P5 ramp impulse:', mec310dyn.impulse_of_force(5000*t, 0, 60), 'N·s')
-print('Example 3.1:', mec310dyn.direct_impact(2, 6, 3, -2, 0.6))
-print('Example 4.1:', {k: round(v, 3) for k, v in mec310dyn.oblique_impact(0.2, 4, 30, 0.2, 0, 0, 0.8).items()})
+print('Illustrative Problem 6.5:', mec310dyn.direct_impact(2, 6, 3, -2, 0.6))
+print('Illustrative Problem 6.6:', {k: round(v, 3) for k, v in mec310dyn.oblique_impact(0.2, 4, 30, 0.2, 0, 0, 0.8).items()})
 print('Functions in your library so far:', [n for n in dir(mec310dyn) if not n.startswith('_') and callable(getattr(mec310dyn, n)) and n not in ('np', 'sp')])
 '''
 build_section(nb, 9, "S06", "Topic 06: Impulse, Momentum and Impact", [

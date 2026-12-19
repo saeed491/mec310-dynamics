@@ -35,7 +35,7 @@ const solution = (p) => {
 const checkLine = (p) => p.check ? [new Paragraph({ spacing: { before: 60, after: 0 }, children: [
   new TextRun({ text: "🧮 Check it: ", bold: true, color: BLUE, size: 20, font: FONT }),
   ...p.check.split(" · ").flatMap((c, i) => [...(i ? [new TextRun({ text: "  ·  ", color: LGREY, size: 18, font: FONT })] : []),
-    /^(app|Colab|sympy)/.test(c) ? new TextRun({ text: c, size: 19, color: GREY, font: FONT }) : new TextRun({ text: c, size: 18, color: "1F3864", font: "Consolas" })])] })] : [];
+    !/^mec310dyn/.test(c) ? new TextRun({ text: c, size: 19, color: GREY, font: FONT }) : new TextRun({ text: c, size: 18, color: "1F3864", font: "Consolas" })])] })] : [];
 
 // All pairs of one section, in order
 function pairs(section) {

@@ -200,4 +200,17 @@ if "t06" in topics:
     run("t06_simulate", lambda a: (a.radio[0].set_value(mo[2]), a.run(), a.number_input[1].set_value(0.98)), "bouncing e=0.98")
     run("t06_simulate", lambda a: (a.radio[0].set_value(mo[2]), a.run(), a.number_input[1].set_value(0.05)), "bouncing e=0.05")
 
+# every worked-problem option on every Learn page (labels were renumbered to the Illustrative Problems)
+for tt in ["t01", "t02", "t03", "t04", "t05", "t06"]:
+    try:
+        base = AppTest.from_file(f"{APP}/views/{tt}_learn.py", default_timeout=120); base.run()
+        last = base.radio[0].options[-1] if base.radio else None
+        if last is None: continue
+        probe = AppTest.from_file(f"{APP}/views/{tt}_learn.py", default_timeout=120); probe.run(); probe.radio[0].set_value(last); probe.run()
+        if not probe.selectbox: continue
+        for o in probe.selectbox[0].options:
+            run(f"{tt}_learn", lambda a, o=o: (a.radio[0].set_value(last), a.run(), a.selectbox[0].set_value(o)), f"worked {o[:24]}")
+    except Exception as ex:
+        fail += 1; print("❌", tt, ex)
+
 print(f"\n{ok} passed, {fail} failed")

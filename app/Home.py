@@ -15,7 +15,7 @@ def topic(code):
 
 
 nav = st.navigation({
-    "Course": [P("home", "Home", "🏠", default=True), P("colab", "Start here: Colab", "🚀"), P("schedule", "Schedule & downloads", "📅")],
+    "Course": [P("home", "Home", "🏠", default=True), P("colab", "Start here: Colab", "🚀"), P("schedule", "Schedule & downloads", "📅"), P("project", "Course project", "🏗️")],
     "T01 · Introduction to Dynamics": topic("t01"),
     "T02 · Rectilinear Motion": topic("t02"),
     "T03 · Curvilinear Motion": topic("t03"),

@@ -43,7 +43,7 @@ st.markdown(
 | Quiz 1 | 10% | S4 · Wed 13 Jan, 13:30–14:00 | Ch. 11 kinematics of particles |
 | Midterm | 25% | S7 · Mon 25 Jan | Ch. 11–13 |
 | Quiz 2 | 10% | S10 · Wed 3 Feb, 13:30–14:00 | Ch. 15 rigid-body kinematics |
-| Project | 15% | Launched S7, presented S12 (Wed 10 Feb) | Computational dynamics model + report |
+| Project | 15% | Announced S3 (Mon 11 Jan), presented S12 (Wed 10 Feb) | Port Machinery Dynamics: model, software check, report (see the Project page) |
 | Final exam | 40% | S12 or exam period | All chapters |
 
 **Textbook:** Beer, Johnston & Cornwell, *Vector Mechanics for Engineers: Dynamics*, 12th ed. · Alternative: Hibbeler, *Engineering Mechanics: Dynamics*, 15th ed.

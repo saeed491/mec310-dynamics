@@ -20,16 +20,16 @@ SESSIONS = [
     # n, date, code, title, kind, notes
     (1, "2027-01-04", "T01", "Introduction to Dynamics", "teach", "A1 issued"),
     (2, "2027-01-06", "T02", "Rectilinear Motion & Several Particles", "teach", ""),
-    (3, "2027-01-11", "T03", "Curvilinear Motion", "teach", "A1 due 13:30 · A2 issued"),
+    (3, "2027-01-11", "T03", "Curvilinear Motion", "teach", "A1 due 13:30 · A2 issued · Project announced"),
     (4, "2027-01-13", "T04", "Newton's Second Law", "teach", "Quiz 1 (first 30 min)"),
-    (5, "2027-01-18", "T05", "Work & Energy", "teach", "A2 due 13:30 · A3 issued"),
+    (5, "2027-01-18", "T05", "Work & Energy", "teach", "A2 due 13:30 · A3 issued · Project proposal"),
     (6, "2027-01-20", "T06", "Impulse, Momentum & Impact", "teach", "Midterm review (last 30 min)"),
-    (7, "2027-01-25", "MID", "Midterm Exam (Ch. 11–13) + Project Launch", "exam", "A3 due 13:30 · A4 issued"),
-    (8, "2027-01-27", "T07", "Systems of Particles", "teach", ""),
+    (7, "2027-01-25", "MID", "Midterm Exam (Ch. 11–13)", "exam", "A3 due 13:30 · A4 issued"),
+    (8, "2027-01-27", "T07", "Systems of Particles", "teach", "Project progress check 1"),
     (9, "2027-02-01", "T08", "Kinematics of Rigid Bodies", "teach", "A4 due 13:30 · A5 issued"),
-    (10, "2027-02-03", "T09", "Rigid Bodies: Forces & Accelerations", "teach", "Quiz 2 (first 30 min)"),
+    (10, "2027-02-03", "T09", "Rigid Bodies: Forces & Accelerations", "teach", "Quiz 2 (first 30 min) · Project progress check 2"),
     (11, "2027-02-08", "T10", "Rigid Bodies: Energy & Momentum", "teach", "A5 due 13:30 · A6 issued"),
-    (12, "2027-02-10", "PRJ", "Project Presentations & Final Exam", "exam", "A6 due 13:30"),
+    (12, "2027-02-10", "PRJ", "Project Presentations & Final Exam", "exam", "A6 due 13:30 · Project report due"),
 ]
 ASSIGNMENTS = [
     ("A1", "T01–T02 Introduction; rectilinear motion", "2027-01-04", "2027-01-11", "assignments/MEC310_Assignment1.docx"),

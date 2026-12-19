@@ -7,11 +7,11 @@ nb = NB()
 header(nb, "05", "Kinetics of Particles: Work and Energy", "Week 3, Session 5 (Mon 18 Jan 2027)",
        "§13.1 (Work of a Force, Principle of Work and Energy, Power and Efficiency), §13.2 (Potential Energy, Conservation of Energy)", [
     ("1", "Work as the area under F(x): integrate with SymPy", "force, x₁, x₂"),
-    ("2", "Parcel on a chute: where the energy goes (Example 1.1)", "μ chute, μ floor, v_A"),
-    ("3", "Buffer design: compression and peak force (Example 1.2)", "m, v₀, k, resistance"),
-    ("4", "Connected blocks by energy, checked against ΣF = ma (Example 2.1)", "m_A, m_B, μk, θ"),
-    ("5", "Hoist power over a full lift cycle (Example 3.1)", "mass, speed, acceleration"),
-    ("6", "Conservation of energy: collar and spring; vertical loop (Example 4.1, Practice 4.4)", "k; release height"),
+    ("2", "Parcel on a chute: where the energy goes (Illustrative Problem 5.1)", "μ chute, μ floor, v_A"),
+    ("3", "Buffer design: compression and peak force (Illustrative Problem 5.2)", "m, v₀, k, resistance"),
+    ("4", "Connected blocks by energy, checked against ΣF = ma (Illustrative Problem 5.4)", "m_A, m_B, μk, θ"),
+    ("5", "Hoist power over a full lift cycle (Illustrative Problem 5.5)", "mass, speed, acceleration"),
+    ("6", "Conservation of energy: collar and spring; vertical loop (Illustrative Problem 5.6, Your Turn 5.7)", "k; release height"),
     ("7", "Practice problems — check your hand solutions", "—"),
     ("8", "**Build it together (last 30 min)** — work_of_force(), speed_after(), spring_stop()", "—"),
 ])
@@ -51,7 +51,7 @@ nb.md(r"""
 ---
 ## Section 2 — Parcel on a Chute: Where Does the Energy Go?
 
-Example 1.1. The bars show the parcel's energy account: T_A plus the work of the weight minus the friction work equals T_B. On the floor, T_B is used up by friction over the distance d.
+Illustrative Problem 5.1. The bars show the parcel's energy account: T_A plus the work of the weight minus the friction work equals T_B. On the floor, T_B is used up by friction over the distance d.
 """)
 nb.code(r"""
 # ── Section 2: parcel on a chute ──────────────────────────────────
@@ -81,7 +81,7 @@ nb.md(r"""
 ---
 ## Section 3 — Buffer Design
 
-Example 1.2: ½mv₀² = ½k x² + F_r x. The left plot shows how compression and peak force grow with impact speed: **doubling the speed doubles the compression** (no resistance), because energy goes as v².
+Illustrative Problem 5.2: ½mv₀² = ½k x² + F_r x. The left plot shows how compression and peak force grow with impact speed: **doubling the speed doubles the compression** (no resistance), because energy goes as v².
 """)
 nb.code(r"""
 # ── Section 3: buffer ─────────────────────────────────────────────
@@ -114,7 +114,7 @@ nb.md(r"""
 ---
 ## Section 4 — Connected Blocks: Energy vs Newton
 
-Example 2.1. One energy equation for the whole system gives v(s). Newton's law (Topic 04) gives a, and v² = 2as. The two curves must coincide.
+Illustrative Problem 5.4. One energy equation for the whole system gives v(s). Newton's law (Topic 04) gives a, and v² = 2as. The two curves must coincide.
 """)
 nb.code(r"""
 # ── Section 4: connected blocks ───────────────────────────────────
@@ -144,7 +144,7 @@ nb.md(r"""
 ---
 ## Section 5 — Hoist Power over a Lift Cycle
 
-Example 3.1: accelerate at a, hoist at constant v, decelerate at a. P = Tv = m(g + a)v. The motor is sized for the **peak**, which comes at the end of the acceleration.
+Illustrative Problem 5.5: accelerate at a, hoist at constant v, decelerate at a. P = Tv = m(g + a)v. The motor is sized for the **peak**, which comes at the end of the acceleration.
 """)
 nb.code(r"""
 # ── Section 5: hoist power ────────────────────────────────────────
@@ -173,8 +173,8 @@ nb.md(r"""
 ---
 ## Section 6 — Conservation of Energy
 
-**6a · Collar on a vertical rod (Example 4.1).** T + V_g + V_e is constant; the plot shows how energy moves between the three as the collar falls. Raise k and the collar stops before B.
-**6b · Vertical loop (Practice 4.4).** Energy gives v at every angle; ΣF_n = mv²/R then gives N. Where N would be negative the ball leaves the track.
+**6a · Collar on a vertical rod (Illustrative Problem 5.6).** T + V_g + V_e is constant; the plot shows how energy moves between the three as the collar falls. Raise k and the collar stops before B.
+**6b · Vertical loop (Your Turn 5.7).** Energy gives v at every angle; ΣF_n = mv²/R then gives N. Where N would be negative the ball leaves the track.
 """)
 nb.code(r"""
 # ── 6a: collar and spring ─────────────────────────────────────────
@@ -223,9 +223,9 @@ nb.md(r"""
 
 | Cell | Problem |
 |---|---|
-| 7a | Practice 1.3 — braking distance on level road and downhill |
-| 7b | Practice 3.2 — car climbing a 6% grade |
-| 7c | Practice 4.5 and T5.10 — escape velocity |
+| 7a | More Practice M5.1 — braking distance on level road and downhill |
+| 7b | Your Turn 5.5 — car climbing a 6% grade |
+| 7c | More Practice M5.8 and Your Turn 5.8 — escape velocity |
 """)
 nb.code(r"""
 # ── 7a: braking distance ──────────────────────────────────────────
@@ -252,6 +252,7 @@ x = sp.symbols('x', real=True)
 
 def work_of_force(F_expr, x1, x2, x=sp.symbols('x', real=True)):
     """U = ∫ F dx from x1 to x2 (Eq. 5-2). F_expr: number or SymPy expression in x. Returns a float."""
+    x = next((s for s in sp.sympify(F_expr).free_symbols if s.name == x.name), x)  # given: accept sp.symbols("x") too
     # TODO: sp.integrate(sp.sympify(F_expr), (x, x1, x2)), then float(...)
     raise NotImplementedError
 
@@ -278,16 +279,16 @@ tests = r'''    def _raises(f):                       # passes only if f raises 
     tests = {
         'work_of_force (spring)':       lambda: abs(work_of_force(-300*x, 0.1, 0.3) + 12.0) < 1e-9,
         'work_of_force (T5.6)':         lambda: abs(work_of_force(50*x - 10*x**2, 0, 3) - 135.0) < 1e-9,
-        'speed_after (Example 1.1)':    lambda: abs(speed_after(50, 1, [1471.5, -509.7426]) - 6.2825) < 1e-3,
+        'speed_after (Illustrative Problem 5.1)':    lambda: abs(speed_after(50, 1, [1471.5, -509.7426]) - 6.2825) < 1e-3,
         'speed_after stops → error':    lambda: _raises(lambda: speed_after(50, 1, -1e4)),
-        'spring_stop (Example 1.2)':    lambda: abs(spring_stop(2000, 1.5, 50000)['x_max'] - 0.3) < 1e-9 and abs(spring_stop(2000, 1.5, 50000, 500)['x_max'] - 0.29017) < 1e-4,
+        'spring_stop (Illustrative Problem 5.2)':    lambda: abs(spring_stop(2000, 1.5, 50000)['x_max'] - 0.3) < 1e-9 and abs(spring_stop(2000, 1.5, 50000, 500)['x_max'] - 0.29017) < 1e-4,
     }'''
 ref = "\n\n".join(inspect.getsource(f) for f in (mec310dyn.work_of_force, mec310dyn.speed_after, mec310dyn.spring_stop))
 use = r'''
 x = sp.symbols('x', real=True)
 print('Spring work 0.1 → 0.3 m (k = 300):', mec310dyn.work_of_force(-300*x, 0.1, 0.3), 'J')
-print('Example 1.1 v_B =', round(mec310dyn.speed_after(50, 1, [50*9.81*3, -0.2*50*9.81*np.cos(np.radians(30))*6]), 3), 'm/s')
-print('Example 1.2:', mec310dyn.spring_stop(2000, 1.5, 50000, 500))
+print('Illustrative Problem 5.1 v_B =', round(mec310dyn.speed_after(50, 1, [50*9.81*3, -0.2*50*9.81*np.cos(np.radians(30))*6]), 3), 'm/s')
+print('Illustrative Problem 5.2:', mec310dyn.spring_stop(2000, 1.5, 50000, 500))
 print('Functions in your library so far:', [n for n in dir(mec310dyn) if not n.startswith('_') and callable(getattr(mec310dyn, n)) and n not in ('np', 'sp')])
 '''
 build_section(nb, 8, "S05", "Topic 05: Work and Energy", [

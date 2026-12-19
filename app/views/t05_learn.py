@@ -40,7 +40,7 @@ if sec.startswith("1"):
 elif sec.startswith("2"):
     eq(r"T = \tfrac12 mv^2", "5–6"); eq(r"T_1 + U_{1\to2} = T_2", "5–7")
     st.markdown("Kinetic energy at 2 = kinetic energy at 1 + the work of **every** force that does work between 1 and 2. No accelerations, no components.")
-    st.markdown("#### Try it: parcel on a chute (Example 1.1)")
+    st.markdown("#### Try it: parcel on a chute (Illustrative Problem 5.1)")
     c = st.columns(4); m = c[0].slider("m (kg)", 5, 200, 50, 5); L = c[1].slider("chute length (m)", 1.0, 15.0, 6.0, 0.5); th = c[2].slider("angle (deg)", 5, 60, 30)
     mu = c[3].slider("μk", 0.0, 0.8, 0.20, 0.01); vA = st.slider("v_A (m/s)", 0.0, 5.0, 1.0, 0.1)
     TA = 0.5*m*vA**2; UW = m*G*L*np.sin(np.radians(th)); UF = -mu*m*G*np.cos(np.radians(th))*L
@@ -53,7 +53,7 @@ elif sec.startswith("2"):
 elif sec.startswith("3"):
     st.markdown("For bodies joined by an **inextensible cable**, the tension does equal and opposite work at the two ends and drops out. One energy equation for the whole system gives the common speed.")
     eq(r"\sum T_1 + \sum U_{1\to2}^{ext} = \sum T_2")
-    st.markdown("#### Try it: block on a ramp pulled by a hanging block (Example 2.1)")
+    st.markdown("#### Try it: block on a ramp pulled by a hanging block (Illustrative Problem 5.4)")
     c = st.columns(4); mA = c[0].slider("m_A (kg)", 5, 100, 20, 5); mB = c[1].slider("m_B (kg)", 5, 100, 30, 5); mu = c[2].slider("μk", 0.0, 0.6, 0.20, 0.01); th = c[3].slider("θ (deg)", 0, 60, 30)
     s = st.slider("distance moved (m)", 0.1, 5.0, 2.0, 0.1)
     t = np.radians(th); UB = mB*G*s; UA = -mA*G*np.sin(t)*s; UF = -mu*mA*G*np.cos(t)*s; U = UB + UA + UF
@@ -65,7 +65,7 @@ elif sec.startswith("3"):
 
 elif sec.startswith("4"):
     eq(r"P = \frac{dU}{dt} = \mathbf F\cdot\mathbf v,\qquad \eta = \frac{P_{out}}{P_{in}}", "5–8")
-    st.markdown("#### Try it: ship-to-shore crane hoist (Example 3.1)")
+    st.markdown("#### Try it: ship-to-shore crane hoist (Illustrative Problem 5.5)")
     c = st.columns(4); mt = c[0].slider("container (t)", 5, 65, 30); v = c[1].slider("hoist speed (m/s)", 0.3, 3.0, 1.2, 0.1); a = c[2].slider("start-up a (m/s²)", 0.05, 1.0, 0.3, 0.05)
     eta = c[3].slider("efficiency η", 0.5, 1.0, 0.85, 0.01)
     m = mt*1000; ta = v/a; tt = np.linspace(0, 2*ta + 10, 400)
@@ -78,7 +78,7 @@ elif sec.startswith("5"):
     eq(r"V_g = Wy,\qquad V_g = -\frac{GMm}{r},\qquad V_e = \tfrac12 kx^2", "5–9")
     eq(r"T_1 + V_1 = T_2 + V_2", "5–10"); eq(r"T_1 + V_1 + U^{nc}_{1\to2} = T_2 + V_2", "5–11")
     st.markdown('<div class="warn"><b>Do not count the weight twice.</b> Either write its work U = −WΔy, or include V<sub>g</sub> — not both.</div>', unsafe_allow_html=True)
-    st.markdown("#### Try it: collar on a vertical rod with a spring (Example 4.1)")
+    st.markdown("#### Try it: collar on a vertical rod with a spring (Illustrative Problem 5.6)")
     c = st.columns(3); k = c[0].slider("k (N/m)", 0, 3000, 300, 50); m = c[1].slider("m (kg)", 0.5, 10.0, 2.0, 0.5); y = c[2].slider("distance below A (m)", 0.0, 0.6, 0.3, 0.01)
     E = m*G*0.6; Vg = m*G*(0.6 - y); Ve = 0.5*k*(np.sqrt(0.16 + y**2) - 0.4)**2; T = E - Vg - Ve
     fig = go.Figure([go.Bar(name="T", x=["energy"], y=[max(T, 0)], marker_color=BLUE), go.Bar(name="V_g (datum 0.6 m below A)", x=["energy"], y=[Vg], marker_color=GREEN),
@@ -106,20 +106,20 @@ elif sec.startswith("6"):
         st.markdown(f"- {s}")
 
 else:
-    ex = st.selectbox("Example", ["1.1 Parcel on a chute", "1.2 Trolley hitting a buffer", "2.1 Ramp block pulled by a hanging block", "3.1 Container crane hoist",
-                                  "4.1 Collar on a vertical rod", "4.2 Swinging container revisited", "4.3 Satellite and escape velocity"])
-    if ex.startswith("1.1"):
+    ex = st.selectbox("Illustrative Problem", ["5.1 Parcel on a chute", "5.2 Trolley hitting a buffer", "5.4 Ramp block pulled by a hanging block", "5.5 Container crane hoist",
+                                  "5.6 Collar on a vertical rod", "5.7 Swinging container revisited", "5.8 Satellite and escape velocity"])
+    if ex.startswith("5.1"):
         st.latex(r"\tfrac12(50)(1)^2 + 1471.5 - 509.7 = \tfrac12(50)v_B^2 \Rightarrow v_B = 6.28\ \mathrm{m/s};\qquad d = \frac{v_B^2}{2\mu_k g} = 8.05\ \mathrm m")
-    elif ex.startswith("1.2"):
+    elif ex.startswith("5.2"):
         r0, r1 = spring_stop(2000, 1.5, 50000), spring_stop(2000, 1.5, 50000, 500)
         st.latex(rf"x_{{max}} = {r0['x_max']:.3f}\ \mathrm m,\ F_{{peak}} = {r0['F_peak']/1000:.1f}\ \mathrm{{kN}},\ a = {r0['a_peak']:.2f}\ \mathrm{{m/s^2}};\quad \text{{with }} 500\ \mathrm N:\ x_{{max}} = {r1['x_max']:.3f}\ \mathrm m")
-    elif ex.startswith("2.1"):
+    elif ex.startswith("5.4"):
         st.latex(r"U = 588.6 - 196.2 - 68.0 = 324.4\ \mathrm J = \tfrac12(50)v^2 \Rightarrow v = 3.60\ \mathrm{m/s}")
-    elif ex.startswith("3.1"):
+    elif ex.startswith("5.5"):
         st.latex(r"P = mgv = 353\ \mathrm{kW},\ P_{in} = 415\ \mathrm{kW};\qquad \text{accelerating at } 0.3: 182\ \mathrm{kW}\ (0.6\ \mathrm{m/s}),\ 364\ \mathrm{kW}\ (1.2\ \mathrm{m/s})")
-    elif ex.startswith("4.1"):
+    elif ex.startswith("5.6"):
         st.latex(r"5.886 = \tfrac12(2)v_B^2 + \tfrac12(300)(0.1)^2 \Rightarrow v_B = 2.09\ \mathrm{m/s}")
-    elif ex.startswith("4.2"):
+    elif ex.startswith("5.7"):
         st.latex(r"v_2 = \sqrt{1.2^2 + 2(9.81)(12)(1 - \cos20^\circ)} = 3.95\ \mathrm{m/s};\qquad \theta_{max} = 21.0^\circ")
     else:
         st.latex(r"v_A = \sqrt{8.00^2 + 2(398\,600)\left(\tfrac{1}{8855} - \tfrac{1}{6970}\right)} = 6.30\ \mathrm{km/s};\qquad v_{esc} = \sqrt{2gR} = 11.2\ \mathrm{km/s}")

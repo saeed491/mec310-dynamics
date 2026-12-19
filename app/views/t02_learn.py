@@ -29,7 +29,7 @@ if sec.startswith("1"):
         st.caption("Eq. (2–3): time or distance form")
     st.markdown('<div class="warn"><b>Use the initial conditions as integration limits</b> and check by differentiating back.</div>', unsafe_allow_html=True)
     st.markdown("#### Try it: see the library integrate for you")
-    case = st.selectbox("Pick a case", ["a = −k v  (survey probe, Example 1.1)", "a = −k x  (spring)", "a = A + B t  (time-varying)"])
+    case = st.selectbox("Pick a case", ["a = −k v  (survey probe, Illustrative Problem 2.2)", "a = −k x  (spring)", "a = A + B t  (time-varying)"])
     if case.startswith("a = −k v"):
         c1, c2 = st.columns(2); k = c1.slider("k (1/s)", 0.1, 2.0, 0.5, 0.05); v0 = c2.slider("v₀ (m/s)", 1.0, 20.0, 10.0, 0.5)
         V = sp.Symbol("v", real=True); tv, xv = motion_from_a(-sp.nsimplify(k)*V, V, v0=sp.nsimplify(v0))
@@ -105,7 +105,7 @@ elif sec.startswith("4"):
 elif sec.startswith("5"):
     st.markdown("An integral is an **area**. Measured accelerations are rarely formulas, but areas always work:")
     eq(r"v_2 - v_1 = \int_{t_1}^{t_2} a\,dt = \text{area under } a\text{–}t,\qquad x_2 - x_1 = \int_{t_1}^{t_2} v\,dt = \text{area under } v\text{–}t", "2–12")
-    st.markdown("#### Try it: the port-tower lift (Example 4.1)")
+    st.markdown("#### Try it: the port-tower lift (Illustrative Problem 2.8)")
     c = st.columns(6)
     a1 = c[0].number_input("a₁", value=1.2, step=0.1); d1 = c[1].number_input("for (s)", value=2.0, min_value=0.1, key="d1")
     a2 = c[2].number_input("a₂", value=0.0, step=0.1); d2 = c[3].number_input("for (s)", value=6.0, min_value=0.0, key="d2")
@@ -122,26 +122,26 @@ elif sec.startswith("5"):
     k1, k2, k3 = st.columns(3); k1.metric("v_max", f"{vv.max():.2f} m/s"); k2.metric("v at end", f"{vv[-1]:.2f} m/s"); k3.metric("Height (area under v–t)", f"{xx[-1]:.2f} m")
 
 else:
-    ex = st.selectbox("Example", ["1.1 Survey probe, a = −0.5v", "1.2 Launched probe and escape velocity", "2.1 Stone from a quay wall",
-                                  "3.1 Container truck overtaking", "3.2 Quay crane two-part line", "4.1 Lift in a port tower"])
-    if ex.startswith("1.1"):
+    ex = st.selectbox("Illustrative Problem", ["2.2 Survey probe, a = −0.5v", "2.3 Launched probe and escape velocity", "2.4 Stone from a quay wall",
+                                  "2.6 Container truck overtaking", "2.7 Quay crane two-part line", "2.8 Lift in a port tower"])
+    if ex.startswith("2.2"):
         st.markdown("v₀ = 10 m/s, a = −0.5v. Find v(t), x(t), v(x); time and distance to slow to 1 m/s; maximum distance.")
         st.latex(r"\int_{10}^{v}\frac{dv}{v} = -0.5\int_0^t dt \Rightarrow v = 10e^{-0.5t};\qquad x = 20(1 - e^{-0.5t});\qquad v = 10 - 0.5x")
         st.latex(r"v = 1:\ t = 2\ln 10 = 4.61\ \mathrm{s},\ x = 18.0\ \mathrm{m};\qquad x_{max} = 20.0\ \mathrm{m}")
-    elif ex.startswith("1.2"):
+    elif ex.startswith("2.3"):
         st.markdown("a = −gR²/r², v₀ = 8.0 km/s from r = R = 6370 km.")
         st.latex(r"v^2 = v_0^2 - 2gR + \frac{2gR^2}{r};\quad r_{max} = \frac{2gR^2}{2gR - v_0^2} = 13.06\times10^6\ \mathrm{m}\ (\text{altitude } 6690\ \mathrm{km})")
         st.latex(r"v_{esc} = \sqrt{2gR} = 11.18\ \mathrm{km/s}")
         st.caption("A constant-g estimate (v₀²/2g = 3260 km) is wrong by a factor of two.")
-    elif ex.startswith("2.1"):
+    elif ex.startswith("2.4"):
         st.markdown("Thrown up at 15 m/s from 10 m above the water.")
         st.latex(r"y_{max} = 10 + \frac{15^2}{2(9.81)} = 21.5\ \mathrm{m};\quad 4.905t^2 - 15t - 10 = 0 \Rightarrow t = 3.62\ \mathrm{s};\quad v = -20.5\ \mathrm{m/s}")
         x_hit = uniform_accel(10, 15, -9.81, x=0)[0]
         st.caption(f"Library check: uniform_accel(10, 15, −9.81, x=0) → t = {x_hit[0]:.3f} s, v = {x_hit[1]:.2f} m/s ✓")
-    elif ex.startswith("3.1"):
+    elif ex.startswith("2.6"):
         st.markdown("A from rest at 1.2 m/s²; B 60 m ahead at 8 m/s.")
         st.latex(r"0.6t^2 = 60 + 8t \Rightarrow t = 18.7\ \mathrm{s},\ x = 209\ \mathrm{m};\quad v_{A/B} = 14.4\ \mathrm{m/s};\quad \text{largest gap } 86.7\ \mathrm{m at } t = 6.67\ \mathrm{s}")
-    elif ex.startswith("3.2"):
+    elif ex.startswith("2.7"):
         st.markdown("Two-part line; winch reels in with s̈ = 0.6 m/s² from rest.")
         st.latex(r"2y_B + s = \text{const} \Rightarrow a_B = -0.30\ \mathrm{m/s^2};\quad t = 4\ \mathrm{s}:\ v_B = 1.20\ \mathrm{m/s}\ \text{up},\ \text{rise } 2.40\ \mathrm{m}")
     else:

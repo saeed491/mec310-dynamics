@@ -6,11 +6,11 @@ import mec310dyn
 nb = NB()
 header(nb, "02", "Rectilinear Motion & Motion of Several Particles", "Week 1, Session 2 (Wed 6 Jan 2027)",
        "§11.1B (Determining the Motion), §11.2 (Special Cases and Relative Motion), §11.3 (Graphical Solutions)", [
-    ("1", "a = f(v) and a = f(x): survey probe and escape velocity (Examples 1.1, 1.2)", "k, v₀"),
-    ("2", "Free fall from a quay wall (Example 2.1)", "h, v₀"),
-    ("3", "Two trucks: relative motion and overtaking (Example 3.1)", "a_A, v_B, gap"),
-    ("4", "Crane hoist: dependent motion with n rope parts (Example 3.2)", "n, rope accel., t"),
-    ("5", "a–t builder: areas → v–t → x–t (Example 4.1)", "3 phases"),
+    ("1", "a = f(v) and a = f(x): survey probe and escape velocity (Illustrative Problems 2.2, 2.3)", "k, v₀"),
+    ("2", "Free fall from a quay wall (Illustrative Problem 2.4)", "h, v₀"),
+    ("3", "Two trucks: relative motion and overtaking (Illustrative Problem 2.6)", "a_A, v_B, gap"),
+    ("4", "Crane hoist: dependent motion with n rope parts (Illustrative Problem 2.7)", "n, rope accel., t"),
+    ("5", "a–t builder: areas → v–t → x–t (Illustrative Problem 2.8)", "3 phases"),
     ("6", "Practice problems — check your hand solutions", "—"),
     ("7", "**Build it together (last 30 min)** — motion_from_a(), uniform_accel(), dependent_motion()", "—"),
 ])
@@ -21,7 +21,7 @@ nb.md(r"""
 ---
 ## Section 1 — Integrating a = f(v) and a = f(x)
 
-**1a · Survey probe, a = −k v** (Example 1.1). Separating the variables gives
+**1a · Survey probe, a = −k v** (Illustrative Problem 2.2). Separating the variables gives
 
 v = v₀ e^(−kt), x = (v₀/k)(1 − e^(−kt)), v = v₀ − k x
 
@@ -50,7 +50,7 @@ widgets.interactive_output(plot_probe, {'k': w1_k, 'v0': w1_v0})
 display(sliders(w1_k, w1_v0), out1)
 """)
 nb.md(r"""
-**1b · Vertically launched probe, a = −gR²/r²** (Example 1.2). From v dv = a dr:
+**1b · Vertically launched probe, a = −gR²/r²** (Illustrative Problem 2.3). From v dv = a dr:
 
 v² = v₀² − 2gR + 2gR²/r  ⇒  r_max = 2gR² / (2gR − v₀²),  v_esc = √(2gR)
 
@@ -187,7 +187,7 @@ nb.md(r"""
 ## Section 5 — Graphical Method: Build v–t and x–t from an a–t Record
 
 Three phases of constant acceleration. The code integrates numerically with the **trapezoidal rule** — exactly "area under the curve".
-Defaults reproduce **Example 4.1** (the lift): 1.2 m/s² for 2 s, 0 for 6 s, −0.8 m/s² for 3 s.
+Defaults reproduce **Illustrative Problem 2.8** (the lift): 1.2 m/s² for 2 s, 0 for 6 s, −0.8 m/s² for 3 s.
 """)
 nb.code(r"""
 # ── Section 5: a–t builder ────────────────────────────────────────
@@ -226,9 +226,9 @@ Solve **by hand first**, then run these cells to check.
 
 | Cell | Problem |
 |---|---|
-| 6a | Practice 1.3(b) — coasting car, a = −(0.4 + 0.0012v²) |
-| 6b | Practice 2.2 — stone in a mine shaft with sound delay |
-| 6c | Practice 3.3 — two cars on a highway |
+| 6a | More Practice M2.2 — coasting car, a = −(0.4 + 0.0012v²) |
+| 6b | Your Turn 2.4 — stone in a mine shaft with sound delay |
+| 6c | Your Turn 2.6 — two cars on a highway |
 """)
 nb.code(r"""
 # ── 6a: coasting car — integrate numerically and symbolically ─────
@@ -308,9 +308,9 @@ tests = r'''    t, x, v = sp.symbols('t x v', real=True)
 ref = "\n\n".join(inspect.getsource(f) for f in (mec310dyn.motion_from_a, mec310dyn.uniform_accel, mec310dyn.dependent_motion))
 use = r'''
 t, x, v = sp.symbols('t x v', real=True)
-print('Example 1.1:', mec310dyn.motion_from_a(-v/2, v, v0=10))
-print('Example 2.1:', mec310dyn.uniform_accel(10, 15, -9.81, x=0))
-print('Example 3.2:', mec310dyn.dependent_motion({'B': 2, 's': 1}, {'s': 2.4}))
+print('Illustrative Problem 2.2:', mec310dyn.motion_from_a(-v/2, v, v0=10))
+print('Illustrative Problem 2.4:', mec310dyn.uniform_accel(10, 15, -9.81, x=0))
+print('Illustrative Problem 2.7:', mec310dyn.dependent_motion({'B': 2, 's': 1}, {'s': 2.4}))
 print('Session 1 functions still there:', mec310dyn.weight(1500), 'N')
 '''
 build_section(nb, 7, "S02", "Topic 02: Rectilinear Motion & Several Particles", [

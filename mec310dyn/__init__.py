@@ -9,7 +9,7 @@ Install in Colab:  !pip install -q git+https://github.com/saeed491/mec310-dynami
 import numpy as np
 import sympy as sp
 
-__version__ = "0.8.0"          # bump the minor version after every session (0.2.0 after Session 2, ...)
+__version__ = "0.9.0"          # bump the minor version after every session (0.2.0 after Session 2, ...)
 SESSIONS_INCLUDED = ["S01 Topic 01 — Introduction to Dynamics",
                      "S02 Topic 02 — Rectilinear Motion & Several Particles",
                      "S03 Topic 03 — Curvilinear Motion of Particles",
@@ -17,7 +17,8 @@ SESSIONS_INCLUDED = ["S01 Topic 01 — Introduction to Dynamics",
                      "S05 Topic 05 — Work and Energy",
                      "S06 Topic 06 — Impulse, Momentum and Impact",
                      "S08 Topic 07 — Systems of Particles",
-                     "S09 Topic 08 — Kinematics of Rigid Bodies"]
+                     "S09 Topic 08 — Kinematics of Rigid Bodies",
+                     "S10 Topic 09 — Rigid Bodies: Forces and Accelerations"]
 
 t = sp.symbols("t", real=True)
 x = sp.symbols("x", real=True)
@@ -362,3 +363,54 @@ def slider_crank(r, l, theta_deg, omega, alpha=0.0):
     aAB = -(aA[1] - wAB**2 * rBA[1]) / rBA[0]; aB = aA + _kx(aAB, rBA) - wAB**2 * rBA
     return {"x_B": float(xB), "phi_deg": float(np.degrees(phi)), "omega_AB": float(wAB), "alpha_AB": float(aAB),
             "v_B": float(vB[0]), "a_B": float(aB[0])}
+
+
+# ===== Session 10 — Topic 09: Plane Motion of Rigid Bodies — Forces and Accelerations =====
+
+def inertia(shape, m, **dims):
+    """Centroidal mass moment of inertia Ī (kg·m²) about the axis normal to the plane of motion (Eq. 9-1).
+    shape: 'rod' (L), 'disk' (r, solid cylinder too), 'ring' (r, thin-walled pipe too),
+           'plate' (a, b — rectangle, axis normal to the plate), 'sphere' (r)."""
+    s = shape.lower()
+    if s == "rod":
+        return m * dims["L"]**2 / 12
+    if s in ("disk", "cylinder"):
+        return 0.5 * m * dims["r"]**2
+    if s in ("ring", "pipe", "hoop"):
+        return m * dims["r"]**2
+    if s == "plate":
+        return m * (dims["a"]**2 + dims["b"]**2) / 12
+    if s == "sphere":
+        return 0.4 * m * dims["r"]**2
+    raise ValueError(f"unknown shape '{shape}'")
+
+
+def parallel_axis(I_G, m, d):
+    """Parallel-axis theorem (Eq. 9-2): I = Ī + m d²."""
+    return I_G + m * d**2
+
+
+def pin_reaction(m, I_G, rbar, theta_deg, omega=0.0, g=9.81):
+    """Body pivoted at a fixed pin O, turning in a vertical plane under its weight alone (Eq. 9-7).
+    G is at distance rbar from O, with line OG at theta_deg above the horizontal (+x to the right).
+    Returns dict: I_O, alpha (rad/s², anticlockwise +), a_G (array), R (pin force on the body, array)."""
+    th = np.radians(theta_deg); e = np.array([np.cos(th), np.sin(th)])
+    I_O = I_G + m * rbar**2
+    alpha = -m * g * rbar * np.cos(th) / I_O
+    aG = alpha * rbar * np.array([-e[1], e[0]]) - omega**2 * rbar * e
+    R = m * aG - np.array([0.0, -m * g])
+    return {"I_O": I_O, "alpha": float(alpha), "a_G": aG, "R": R}
+
+
+def rolling_incline(m, r, I_G, theta_deg, mu_s, mu_k=None, g=9.81):
+    """Round body released on an incline (Eqs. 9-8, 9-9). Assumes rolling without slipping, then checks friction.
+    Returns dict: rolls (bool), a_G (down the slope), alpha, F (friction, up the slope), N, mu_needed."""
+    th = np.radians(theta_deg); N = m * g * np.cos(th)
+    a = m * g * np.sin(th) / (m + I_G / r**2)
+    F = m * g * np.sin(th) - m * a
+    mu_needed = F / N if N > 0 else np.inf
+    if mu_needed <= mu_s:
+        return {"rolls": True, "a_G": float(a), "alpha": float(a / r), "F": float(F), "N": float(N), "mu_needed": float(mu_needed)}
+    mk = mu_s if mu_k is None else mu_k
+    F = mk * N
+    return {"rolls": False, "a_G": float(g * np.sin(th) - F / m), "alpha": float(F * r / I_G), "F": float(F), "N": float(N), "mu_needed": float(mu_needed)}

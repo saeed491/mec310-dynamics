@@ -36,7 +36,7 @@ ASSIGNMENTS = [
     ("A2", "T03–T04 Curvilinear motion; Newton's 2nd law", "2027-01-11", "2027-01-18", "assignments/MEC310_Assignment2.docx"),
     ("A3", "T05–T06 Work–energy; impulse–momentum", "2027-01-18", "2027-01-25", "assignments/MEC310_Assignment3.docx"),
     ("A4", "T07 Systems of particles", "2027-01-25", "2027-02-01", "assignments/MEC310_Assignment4.docx"),
-    ("A5", "T08–T09 Rigid-body kinematics and kinetics", "2027-02-01", "2027-02-08", ""),
+    ("A5", "T08–T09 Rigid-body kinematics and kinetics", "2027-02-01", "2027-02-08", "assignments/MEC310_Assignment5.docx"),
     ("A6", "T10 Rigid-body energy and momentum (short set)", "2027-02-08", "2027-02-10", ""),
 ]
 # Topic materials: code -> (title, notes path, notebook path)
@@ -49,6 +49,7 @@ MATERIALS = {
     "T06": ("Impulse, Momentum and Impact", "notes/Topic06_LectureNotes.docx", "notebooks/Topic06_ImpulseMomentum.ipynb"),
     "T07": ("Systems of Particles", "notes/Topic07_LectureNotes.docx", "notebooks/Topic07_SystemsOfParticles.ipynb"),
     "T08": ("Kinematics of Rigid Bodies", "notes/Topic08_LectureNotes.docx", "notebooks/Topic08_RigidBodyKinematics.ipynb"),
+    "T09": ("Rigid Bodies: Forces & Accelerations", "notes/Topic09_LectureNotes.docx", "notebooks/Topic09_RigidBodyKinetics.ipynb"),
 }
 TOPICS_READY = set(MATERIALS)
 

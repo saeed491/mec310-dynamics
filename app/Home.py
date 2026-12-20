@@ -24,6 +24,7 @@ nav = st.navigation({
     "T06 · Impulse, Momentum and Impact": topic("t06"),
     "T07 · Systems of Particles": topic("t07"),
     "T08 · Rigid-Body Kinematics": topic("t08"),
+    "T09 · Rigid-Body Kinetics": topic("t09"),
     "Tools": [P("library", "Course library", "📚"), P("progress", "My progress", "📈")],
 })
 sidebar_signin()

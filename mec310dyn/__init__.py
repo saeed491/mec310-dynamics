@@ -9,7 +9,7 @@ Install in Colab:  !pip install -q git+https://github.com/saeed491/mec310-dynami
 import numpy as np
 import sympy as sp
 
-__version__ = "0.9.0"          # bump the minor version after every session (0.2.0 after Session 2, ...)
+__version__ = "1.0.0"          # bump the minor version after every session (0.2.0 after Session 2, ...)
 SESSIONS_INCLUDED = ["S01 Topic 01 — Introduction to Dynamics",
                      "S02 Topic 02 — Rectilinear Motion & Several Particles",
                      "S03 Topic 03 — Curvilinear Motion of Particles",
@@ -18,7 +18,8 @@ SESSIONS_INCLUDED = ["S01 Topic 01 — Introduction to Dynamics",
                      "S06 Topic 06 — Impulse, Momentum and Impact",
                      "S08 Topic 07 — Systems of Particles",
                      "S09 Topic 08 — Kinematics of Rigid Bodies",
-                     "S10 Topic 09 — Rigid Bodies: Forces and Accelerations"]
+                     "S10 Topic 09 — Rigid Bodies: Forces and Accelerations",
+                     "S11 Topic 10 — Rigid Bodies: Energy and Momentum"]
 
 t = sp.symbols("t", real=True)
 x = sp.symbols("x", real=True)
@@ -414,3 +415,50 @@ def rolling_incline(m, r, I_G, theta_deg, mu_s, mu_k=None, g=9.81):
     mk = mu_s if mu_k is None else mu_k
     F = mk * N
     return {"rolls": False, "a_G": float(g * np.sin(th) - F / m), "alpha": float(F * r / I_G), "F": float(F), "N": float(N), "mu_needed": float(mu_needed)}
+
+
+# ===== Session 11 — Topic 10: Plane Motion of Rigid Bodies — Energy and Momentum =====
+
+def rigid_KE(m, I_G, v_G, omega):
+    """Kinetic energy of a rigid body in plane motion (Eq. 10-1): T = ½ m v̄² + ½ Ī ω².
+    v_G may be a speed or a vector (x, y). Returns dict: T, T_trans, T_rot."""
+    v2 = float(np.dot(v_G, v_G)) if np.ndim(v_G) else float(v_G)**2
+    Tt, Tr = 0.5 * m * v2, 0.5 * I_G * omega**2
+    return {"T": Tt + Tr, "T_trans": Tt, "T_rot": Tr}
+
+
+def spin_change(I1, omega1, I2):
+    """Conservation of angular momentum about a fixed axis (Eq. 10-8): I1 ω1 = I2 ω2.
+    Returns dict: omega2, H, T1, T2, dT (= T2 − T1; positive means work was done on the system)."""
+    if I2 <= 0:
+        raise ValueError("I2 must be positive")
+    w2 = I1 * omega1 / I2
+    T1, T2 = 0.5 * I1 * omega1**2, 0.5 * I2 * w2**2
+    return {"omega2": w2, "H": I1 * omega1, "T1": T1, "T2": T2, "dT": T2 - T1}
+
+
+def pinned_impact(I_O, m, d, omega1, v1, e):
+    """Eccentric impact (Eq. 10-9): a body pinned at O (I_O, angular velocity omega1) and a particle m (velocity v1)
+    collide at a point at distance d from O. Velocities are measured along the line of impact, which is perpendicular to the
+    line from O to the contact point, positive in the sense in which ω·d is positive.
+    Angular momentum about O:  I_O ω1 + m v1 d = I_O ω2 + m v2 d.   Restitution:  v2 − d ω2 = −e (v1 − d ω1).
+    Returns dict: omega2, v2, T_loss."""
+    A = np.array([[I_O, m * d], [-d, 1.0]])
+    b = np.array([I_O * omega1 + m * v1 * d, -e * (v1 - d * omega1)])
+    w2, v2 = np.linalg.solve(A, b)
+    T_loss = 0.5 * I_O * omega1**2 + 0.5 * m * v1**2 - 0.5 * I_O * w2**2 - 0.5 * m * v2**2
+    return {"omega2": float(w2), "v2": float(v2), "T_loss": float(T_loss)}
+
+
+def kerb_climb(m, r, I_G, h, v1, g=9.81):
+    """Round body rolling without slipping at v1 hits a kerb of height h < r (no rebound, no slip at the corner P).
+    Angular momentum about P is conserved:  m v1 (r − h) + Ī v1/r = (Ī + m r²) ω2.
+    Then it climbs if ½ I_P ω2² ≥ m g h.  Returns dict: omega2, climbs, v_min (smallest v1 that climbs), T_loss."""
+    if not 0 <= h < r:
+        raise ValueError("kerb height must satisfy 0 ≤ h < r")
+    IP = I_G + m * r**2
+    k = (m * (r - h) + I_G / r) / IP            # ω2 = k v1
+    w2 = k * v1
+    v_min = np.sqrt(2 * m * g * h / IP) / k
+    T_loss = 0.5 * m * v1**2 + 0.5 * I_G * (v1 / r)**2 - 0.5 * IP * w2**2
+    return {"omega2": float(w2), "climbs": bool(0.5 * IP * w2**2 >= m * g * h), "v_min": float(v_min), "T_loss": float(T_loss)}

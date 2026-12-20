@@ -67,7 +67,7 @@ def bank(page):
         ok += 1; print(f"✅ {page} bank: {len(gens)} generators × 30")
 
 
-topics = sys.argv[1:] or ["course", "t01", "t02", "t03", "t04", "t05", "t06", "t07", "t08", "t09"]
+topics = sys.argv[1:] or ["course", "t01", "t02", "t03", "t04", "t05", "t06", "t07", "t08", "t09", "t10"]
 if "course" in topics:
     for p in ["home", "colab", "schedule", "project", "library", "progress"]:
         run(p)
@@ -201,7 +201,7 @@ if "t06" in topics:
     run("t06_simulate", lambda a: (a.radio[0].set_value(mo[2]), a.run(), a.number_input[1].set_value(0.05)), "bouncing e=0.05")
 
 # every worked-problem option on every Learn page (labels were renumbered to the Illustrative Problems)
-for tt in ["t01", "t02", "t03", "t04", "t05", "t06", "t07", "t08", "t09"]:
+for tt in ["t01", "t02", "t03", "t04", "t05", "t06", "t07", "t08", "t09", "t10"]:
     try:
         base = AppTest.from_file(f"{APP}/views/{tt}_learn.py", default_timeout=120); base.run()
         last = base.radio[0].options[-1] if base.radio else None

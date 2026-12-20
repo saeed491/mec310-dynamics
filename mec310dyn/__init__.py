@@ -9,13 +9,15 @@ Install in Colab:  !pip install -q git+https://github.com/saeed491/mec310-dynami
 import numpy as np
 import sympy as sp
 
-__version__ = "0.7.0"          # bump the minor version after every session (0.2.0 after Session 2, ...)
+__version__ = "0.8.0"          # bump the minor version after every session (0.2.0 after Session 2, ...)
 SESSIONS_INCLUDED = ["S01 Topic 01 — Introduction to Dynamics",
                      "S02 Topic 02 — Rectilinear Motion & Several Particles",
                      "S03 Topic 03 — Curvilinear Motion of Particles",
                      "S04 Topic 04 — Newton's Second Law",
                      "S05 Topic 05 — Work and Energy",
-                     "S06 Topic 06 — Impulse, Momentum and Impact"]
+                     "S06 Topic 06 — Impulse, Momentum and Impact",
+                     "S08 Topic 07 — Systems of Particles",
+                     "S09 Topic 08 — Kinematics of Rigid Bodies"]
 
 t = sp.symbols("t", real=True)
 x = sp.symbols("x", real=True)
@@ -312,3 +314,51 @@ def rocket_velocity(u, m0, m_dot, t, g=9.81, v0=0.0):
         raise ValueError("all the mass has been ejected before time t")
     return {"v": float(v0 + u * np.log(m0 / m) - g * t), "m": float(m), "thrust": float(m_dot * u),
             "a": float(m_dot * u / m - g)}
+
+
+# ===== Session 9 — Topic 08: Kinematics of Rigid Bodies =====
+
+def _kx(w, r):
+    """k̂ × r for a plane vector r, times the scalar w (anticlockwise positive)."""
+    r = np.asarray(r, dtype=float)
+    return w * np.array([-r[1], r[0]])
+
+
+def rotation_point(r, omega, alpha=0.0):
+    """Point at position r (x, y) from a fixed axis, on a body with angular velocity omega and angular acceleration alpha
+    (rad/s, rad/s²; anticlockwise positive). Eqs. 8-1, 8-2:  v = ω k̂×r,  a = α k̂×r − ω² r.
+    Returns dict: v, a (arrays), speed, a_t, a_n (magnitudes r|α| and rω²)."""
+    r = np.asarray(r, dtype=float); R = float(np.linalg.norm(r))
+    v = _kx(omega, r); a = _kx(alpha, r) - omega**2 * r
+    return {"v": v, "a": a, "speed": float(np.linalg.norm(v)), "a_t": R * abs(alpha), "a_n": R * omega**2}
+
+
+def rel_velocity(vA, omega, rBA):
+    """General plane motion (Eq. 8-5): v_B = v_A + ω k̂ × r_B/A. vA, rBA: (x, y). Returns v_B (array)."""
+    return np.asarray(vA, dtype=float) + _kx(omega, rBA)
+
+
+def rel_acceleration(aA, omega, alpha, rBA):
+    """General plane motion (Eq. 8-6): a_B = a_A + α k̂ × r_B/A − ω² r_B/A. Returns a_B (array)."""
+    rBA = np.asarray(rBA, dtype=float)
+    return np.asarray(aA, dtype=float) + _kx(alpha, rBA) - omega**2 * rBA
+
+
+def slider_crank(r, l, theta_deg, omega, alpha=0.0):
+    """In-line slider-crank: crank OA (length r) at angle θ from the line of stroke, rod AB (length l), piston B on the x-axis.
+    Crank angular velocity omega and acceleration alpha (anticlockwise positive). Returns dict:
+    x_B (piston position from O), phi_deg (rod angle, + below the axis when θ < 180°), omega_AB, alpha_AB, v_B, a_B."""
+    th = np.radians(theta_deg)
+    s = r * np.sin(th) / l
+    if abs(s) > 1:
+        raise ValueError("the rod is too short for this crank")
+    phi = np.arcsin(s)                                   # rod angle below the axis
+    xB = r * np.cos(th) + l * np.cos(phi)
+    rA = np.array([r * np.cos(th), r * np.sin(th)]); rBA = np.array([xB, 0.0]) - rA
+    vA = _kx(omega, rA); aA = _kx(alpha, rA) - omega**2 * rA
+    # v_B = v_A + w_AB k×r_BA must be horizontal:  vA_y + w_AB * rBA_x = 0
+    wAB = -vA[1] / rBA[0]; vB = vA + _kx(wAB, rBA)
+    # a_B horizontal:  aA_y + aAB * rBA_x - wAB² * rBA_y = 0
+    aAB = -(aA[1] - wAB**2 * rBA[1]) / rBA[0]; aB = aA + _kx(aAB, rBA) - wAB**2 * rBA
+    return {"x_B": float(xB), "phi_deg": float(np.degrees(phi)), "omega_AB": float(wAB), "alpha_AB": float(aAB),
+            "v_B": float(vB[0]), "a_B": float(aB[0])}

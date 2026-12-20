@@ -10,7 +10,7 @@ for T in sys.argv[1:]:
             for c in p[side].get("check", "").split(" · "):
                 c = c.strip()
                 if not c.startswith("mec310dyn."): continue
-                code = re.split(r" gives | → | = ", c)[0]
+                code = re.split(r" gives | → | = ", c)[0].strip()
                 if not code.endswith(")"): continue
                 try:
                     r = eval(code)

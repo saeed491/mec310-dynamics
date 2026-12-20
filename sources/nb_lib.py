@@ -91,7 +91,7 @@ def build_section(nb, sec, session_code, topic_label, func_rows, todo_code, test
 ---
 ## Section {sec} — Build It Together (last 30 minutes) 🛠️
 
-We add **{len(func_names)} tested functions** for today's topic to your course library `mec310dyn.py` in Google Drive. {steps_note}
+We add **{len([f for f in func_names if not f.startswith('_')])} tested functions** for today's topic to your course library `mec310dyn.py` in Google Drive. {steps_note}
 
 | Function | Input | Output |
 |---|---|---|

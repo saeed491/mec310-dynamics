@@ -48,6 +48,7 @@ MATERIALS = {
     "T05": ("Work and Energy", "notes/Topic05_LectureNotes.docx", "notebooks/Topic05_WorkEnergy.ipynb"),
     "T06": ("Impulse, Momentum and Impact", "notes/Topic06_LectureNotes.docx", "notebooks/Topic06_ImpulseMomentum.ipynb"),
     "T07": ("Systems of Particles", "notes/Topic07_LectureNotes.docx", "notebooks/Topic07_SystemsOfParticles.ipynb"),
+    "T08": ("Kinematics of Rigid Bodies", "notes/Topic08_LectureNotes.docx", "notebooks/Topic08_RigidBodyKinematics.ipynb"),
 }
 TOPICS_READY = set(MATERIALS)
 
